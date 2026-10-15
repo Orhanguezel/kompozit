@@ -1298,6 +1298,7 @@
         "formDataTitle": "Müşteri Form Detayları",
         "formDataFields": "alan",
         "formDataDesc": "Müşterinin gönderdiği teknik form bilgileri.",
+        "attachments": "Ekler",
         "extraFields": "Diğer Alanlar",
         "pdfTitle": "Teklif PDF Önizleme",
         "pdfDesc": "PDF oluştur, e-posta gönder ve önizle.",

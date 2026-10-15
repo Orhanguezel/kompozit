@@ -267,6 +267,24 @@ const FIELD_DEFS: FieldDef[] = [
   { key: "notes", labelKey: "formData.notes" },
 ];
 
+type Attachment = { name: string; url: string | null; size: number | null };
+
+function parseAttachments(v: unknown): Attachment[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((a): a is Record<string, unknown> => !!a && typeof a === "object")
+    .map((a) => ({
+      name: String(a.name || a.path || "-"),
+      url: typeof a.url === "string" && a.url ? a.url : null,
+      size: typeof a.size === "number" ? a.size : null,
+    }));
+}
+
+function formatSize(bytes: number | null): string {
+  if (!bytes) return "";
+  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+}
+
 function formatValue(v: unknown): string {
   if (v === null || v === undefined) return "";
   if (typeof v === "string") return v.trim();
@@ -341,7 +359,7 @@ export default function AdminOfferDetailClient({ id }: { id: string }) {
   }, [computed.vatTotal, computed.grossTotal]);
 
   // form_data display
-  const { pairs, extras } = React.useMemo(() => {
+  const { pairs, extras, attachments } = React.useMemo(() => {
     const fd = form.form_data ?? {};
     const ps = FIELD_DEFS.map((f) => ({
       key: f.key,
@@ -349,13 +367,13 @@ export default function AdminOfferDetailClient({ id }: { id: string }) {
       value: formatValue(fd[f.key]),
     })).filter((p) => p.value);
 
-    const known = new Set(FIELD_DEFS.map((x) => x.key));
+    const known = new Set([...FIELD_DEFS.map((x) => x.key), "attachments"]);
     const ex = Object.keys(fd)
       .filter((k) => !known.has(k))
       .map((k) => ({ key: k, label: k, value: formatValue(fd[k]) }))
       .filter((p) => p.value);
 
-    return { pairs: ps, extras: ex };
+    return { pairs: ps, extras: ex, attachments: parseAttachments(fd.attachments) };
   }, [form.form_data, t]);
 
   const pdfHref = React.useMemo(() => resolvePdfUrl(form.pdf_url || null), [form.pdf_url]);
@@ -652,6 +670,28 @@ export default function AdminOfferDetailClient({ id }: { id: string }) {
                 </div>
               ))}
             </div>
+            {attachments.length > 0 && (
+              <>
+                <hr className="my-3" />
+                <div className="mb-2 text-muted-foreground text-xs">
+                  {t("detail.attachments")} ({attachments.length})
+                </div>
+                <ul className="space-y-1">
+                  {attachments.map((a, i) => (
+                    <li key={`${a.name}-${i}`} className="text-sm">
+                      {a.url ? (
+                        <a href={a.url} target="_blank" rel="noopener noreferrer" download className="font-medium text-primary underline">
+                          {a.name}
+                        </a>
+                      ) : (
+                        <span className="font-medium">{a.name}</span>
+                      )}
+                      {a.size ? <span className="ml-2 text-muted-foreground text-xs">{formatSize(a.size)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             {extras.length > 0 && (
               <>
                 <hr className="my-3" />

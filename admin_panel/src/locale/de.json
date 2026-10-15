@@ -1286,6 +1286,7 @@
         "formDataTitle": "Kundenformular-Details",
         "formDataFields": "Felder",
         "formDataDesc": "Vom Kunden übermittelte technische Formularinformationen.",
+        "attachments": "Anhänge",
         "extraFields": "Weitere Felder",
         "pdfTitle": "Angebots-PDF Vorschau",
         "pdfDesc": "PDF erstellen, E-Mail senden und Vorschau.",

@@ -767,6 +767,7 @@
         "formDataTitle": "Customer Form Details",
         "formDataFields": "fields",
         "formDataDesc": "Technical form information submitted by the customer.",
+        "attachments": "Attachments",
         "extraFields": "Other Fields",
         "pdfTitle": "Offer PDF Preview",
         "pdfDesc": "Generate PDF, send email and preview.",
