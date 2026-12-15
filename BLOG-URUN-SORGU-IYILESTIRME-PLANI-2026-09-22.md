@@ -64,7 +64,7 @@ Keşif sorgusu gerçek ürün/üretim alanımıza uyuyorsa mevcut içeriği veya
 
 ## Kanıt dosyaları
 
-Aynı çalışma alanındaki Tanitio deposu: `/home/orhan/Documents/Projeler/ekosistem-sosyal-medya`.
+Aynı çalışma alanındaki Tanitio deposu: `/home/orhan/Documents/Projeler/tanitio`.
 
 - `reports/moe-query-actions-20260922/`: keşif, ürün/blog snapshot'ları, `query-actions.json`, panel editoryal kaydının önce/sonra yedekleri.
 - `reports/moe-blog-drafts-20260922/`: 12 taslağın `drafts.json`, `before.json`, `after.json`, yönetim/public doğrulamaları ve kayıt scriptleri.

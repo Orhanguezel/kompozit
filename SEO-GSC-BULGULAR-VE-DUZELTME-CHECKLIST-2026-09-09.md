@@ -97,7 +97,7 @@ Kanıt: [gsc-overview-live.json](docs/seo/2026-09-09-gsc/gsc-overview-live.json)
 
 ## 5. Tanitio tarafında kalanlar
 
-Bu maddelerin uygulama yeri `ekosistem-sosyal-medya` deposudur; kompozit web koduna taşınmamalı.
+Bu maddelerin uygulama yeri `tanitio` deposudur; kompozit web koduna taşınmamalı.
 
 - [ ] MOE’nin boş `gsc_url_index` önbelleğini mevcut denetim akışıyla doldur. Boş liste Google’da indeks yok anlamına gelmez; bu turdaki doğrudan Inspection sonuçları DB’ye yazılmadı.
 - [ ] Marka varyantları ve belirsiz `moe` sorgusunun sınıflandırmasını değerlendir. Şu anda 117 gösterimli `moe` markasız sayılıyor; tamamını gerçek marka talebi kabul etmek de doğru değil.
