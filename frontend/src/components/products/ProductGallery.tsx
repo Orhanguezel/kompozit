@@ -6,30 +6,26 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { OptimizedImage } from '@/components/ui/OptimizedImage';
 
 interface ProductGalleryProps {
-  images: string[];
-  alt: string;
+  images: { src: string; alt: string }[];
 }
 
 /**
  * Ürün detay sayfası çoklu görsel galerisi.
  * Oklar, ana görsele tıklama ve küçük görsel şeridiyle döngüsel gezinme.
  */
-export function ProductGallery({ images, alt }: ProductGalleryProps) {
+export function ProductGallery({ images }: ProductGalleryProps) {
   const isTurkish = useLocale().startsWith('tr');
-  const safeImages = images.filter(
-    (src) => typeof src === 'string' && src.trim().length > 0,
-  );
   const [activeIndex, setActiveIndex] = useState(0);
 
-  if (safeImages.length === 0) return null;
+  if (images.length === 0) return null;
 
-  const selectedIndex = Math.min(activeIndex, safeImages.length - 1);
-  const current = safeImages[selectedIndex]!;
-  const hasMultipleImages = safeImages.length > 1;
+  const selectedIndex = Math.min(activeIndex, images.length - 1);
+  const current = images[selectedIndex]!;
+  const hasMultipleImages = images.length > 1;
   const previousLabel = isTurkish ? 'Önceki görsel' : 'Previous image';
   const nextLabel = isTurkish ? 'Sonraki görsel' : 'Next image';
   const navigate = (step: number) => setActiveIndex((index) =>
-    (Math.min(index, safeImages.length - 1) + step + safeImages.length) % safeImages.length,
+    (Math.min(index, images.length - 1) + step + images.length) % images.length,
   );
   const arrowClass = 'absolute top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-(--color-border) bg-(--color-bg) text-(--color-text-primary) shadow-lg transition-colors hover:bg-(--color-brand) hover:text-(--color-bg-dark) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-gold) focus-visible:ring-offset-2';
 
@@ -47,9 +43,9 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
       {/* Ana görsel */}
       <div className="relative aspect-square overflow-hidden rounded-sm border border-[color-mix(in_srgb,var(--color-gold)_15%,transparent)] bg-(--color-bg-secondary) shadow-2xl shadow-black/10 dark:shadow-black/40">
         <OptimizedImage
-          key={current}
-          src={current}
-          alt={alt}
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
           fill
           className="object-cover"
           priority
@@ -72,7 +68,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
             </button>
             <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-full bg-(--color-bg) px-3 py-1.5 text-xs font-semibold tabular-nums text-(--color-text-primary)" aria-live="polite" aria-atomic="true">
               <span className="sr-only">{isTurkish ? 'Görsel' : 'Image'} </span>
-              {selectedIndex + 1} / {safeImages.length}
+              {selectedIndex + 1} / {images.length}
             </span>
           </>
         )}
@@ -81,7 +77,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
       {/* Küçük görseller — yalnızca birden fazla görsel varsa */}
       {hasMultipleImages && (
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
-          {safeImages.map((src, index) => {
+          {images.map(({ src, alt }, index) => {
             const isActive = index === selectedIndex;
             return (
               <button

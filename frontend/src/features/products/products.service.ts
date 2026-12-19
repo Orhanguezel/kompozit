@@ -1,11 +1,11 @@
 import api from '@/lib/axios';
+import type { ProductMedia } from './gallery';
 
-export interface Product {
+export interface Product extends ProductMedia {
   id: string;
   title: string;
   slug: string;
   description?: string | null;
-  image_url?: string | null;
   alt?: string | null;
   caption?: string | null;
   width?: number | string | null;

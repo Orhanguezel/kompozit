@@ -12,6 +12,7 @@ import { JsonLd, buildOrganizationSchemaItems, buildPageMetadata, jsonld, locali
 import { BrandCtaPanel } from '@/components/patterns/BrandCtaPanel';
 import { TechnicalSpecs } from '@/components/patterns/TechnicalSpecs';
 import { ProductGallery } from '@/components/products/ProductGallery';
+import { productGallery } from '@/features/products/gallery';
 import { fetchRelatedContent } from '@/lib/related-content';
 import { fetchParsedContactInfo } from '@/lib/contact-info';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -26,7 +27,7 @@ import { QuickQuoteForm } from '@/components/products/QuickQuoteForm';
 async function fetchProduct(slug: string, locale: string) {
   try {
     const res = await fetch(
-      `${API_BASE_URL}/products/by-slug/${encodeURIComponent(slug)}?locale=${locale}&item_type=kompozit`,
+      `${API_BASE_URL}/products/by-slug/${encodeURIComponent(slug)}?locale=${locale}&item_type=kompozit&include_image_alts=1`,
       { next: { revalidate: 300 } },
     );
     if (!res.ok) return null;
@@ -108,13 +109,10 @@ export default async function ProductDetailPage({
     caption: product.caption,
     description: product.description,
   });
-  const galleryImages: string[] = (
-    Array.isArray(product.images) && product.images.length > 0
-      ? product.images
-      : [product.image_url]
-  )
-    .filter((value: unknown): value is string => typeof value === 'string' && value.trim().length > 0)
-    .map((value: string) => resolvePublicAssetUrl(value) ?? value);
+  const galleryImages = productGallery(product, mediaAlt).map(({ src, alt }) => ({
+    src: resolvePublicAssetUrl(src) ?? src,
+    alt,
+  }));
   const schemaItems = [
     ...buildOrganizationSchemaItems(locale, {
       description: typeof product.description === 'string' ? product.description : undefined,
@@ -193,7 +191,7 @@ export default async function ProductDetailPage({
             {/* Product Image Stage */}
             <div className="relative">
               <div className="sticky top-28">
-                <ProductGallery images={galleryImages} alt={mediaAlt} />
+                <ProductGallery images={galleryImages} />
               </div>
             </div>
 

@@ -61,6 +61,7 @@ const PROFILE_PREFIXES: Record<NonNullable<Flags['profile']>, string[]> = {
     '326',
     '327',
     '328',
+    '336',
   ],
 };
 
