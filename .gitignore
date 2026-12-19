@@ -17,3 +17,7 @@ project.portfolio.private.json
 .env.*
 !.env.example
 !.env.*.example
+
+# Canli yuklemeler ve gecici surum dizinleri
+backend/uploads/
+backend/.local/

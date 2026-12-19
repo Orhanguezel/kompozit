@@ -8,7 +8,7 @@ const INTERNAL_API_BASE_URL = `${
 }`.replace(/\/api\/?$/, '');
 
 export const API_BASE_URL =
-  typeof window === 'undefined' && PUBLIC_API_BASE_URL.startsWith('/')
+  typeof window === 'undefined'
     ? `${INTERNAL_API_BASE_URL}/api`
     : PUBLIC_API_BASE_URL;
 
