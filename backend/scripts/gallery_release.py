@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kompozit G0005. Build locally. Install and rollback are separate approved operations."""
+"""Kompozit G0005. Build locally. Install, static repair and rollback require approval."""
 import argparse
 import fcntl
 import hashlib
@@ -67,9 +67,9 @@ def export(repo, revision, dest, files):
 def build(work):
     # Reuse prepared dependencies only. No local worktree files enter this package.
     root = Path(__file__).resolve().parents[2]
-    base = Path('/mnt/projeler/Calisma-Alani/orhan/tmp')
+    base = (Path.home()/'tmp').resolve(strict=True)
     require(work.parent == base and work.name.startswith('proje.') and
-            Path('/mnt/projeler').is_mount(), 'K007 external build root required')
+            not base.is_relative_to('/mnt/projeler'), 'K007 local build root required')
     verify_checkout(root, SITE, 'kompozit')
     verify_checkout(root.parent, SHARED, 'Ensotek')
     site = work / 'kompozit'
@@ -192,6 +192,47 @@ def activate(root, candidate, previous):
         raise
 
 
+def publish_static(web, *, existing_only=False):
+    """Keep immutable assets across releases. Never inherit private staging permissions."""
+    source = web/WEB/'.next/static'
+    public = ROOT/'frontend/.next/static'
+    require(source.is_dir() and source.resolve() == source and public.resolve() == public,
+            'Unexpected static path')
+    entries = [source, *source.rglob('*')]
+    require(any(p.is_file() and p.suffix == '.js' for p in entries), 'Static assets missing')
+    modes = []
+    for path in entries:
+        target = public/path.relative_to(source)
+        require(not path.is_symlink() and (path.is_dir() or path.is_file())
+                and not path.name.startswith('.') and not target.is_symlink(),
+                'Unsafe static entry')
+        if target.exists():
+            if path.is_dir():
+                require(target.is_dir(), 'Static directory collision')
+            else:
+                require(target.is_file() and target.stat().st_nlink == 1, 'Unsafe static file')
+                # Source maps can differ by build path even when the JS hash is identical.
+                if path.suffix != '.map':
+                    require(checksum(path) == checksum(target), 'Static content mismatch')
+        else:
+            require(not existing_only, 'Missing deployed static asset')
+        modes.append((target, 0o755 if path.is_dir() else 0o644))
+
+    if not existing_only:
+        # -a would propagate mode 0700 onto existing directories even with --ignore-existing.
+        subprocess.run(['rsync', '-r', '--chmod=D755,F644', '--ignore-existing',
+                        str(source)+'/', str(public)+'/'], check=True)
+    # Check skipped files too. Repair only the public tree, never the standalone or .env.
+    changed = 0
+    for target, mode in reversed(modes):
+        required = mode & 0o555
+        if target.stat().st_mode & required != required:
+            target.chmod(mode)
+            changed += 1
+        require(target.stat().st_mode & required == required, 'Static permissions mismatch')
+    return changed
+
+
 def install(bundle, digest, candidate, previous):
     require(not previous.exists() and not previous.is_symlink(), 'Previous release already exists')
     require(checksum(bundle) == digest, 'Package digest mismatch')
@@ -207,12 +248,8 @@ def install(bundle, digest, candidate, previous):
     if old_env.exists():
         require(not old_env.is_symlink(), 'Unexpected config link')
         os.link(old_env, web/WEB/'.env.production')
-    # Preserve hashed assets needed by clients still running the preceding version.
-    static = web/WEB/'.next/static'
-    require(static.is_dir() and any(static.rglob('*.js')), 'Static assets missing')
+    publish_static(web)
     seed_table(candidate/SEED)
-    subprocess.run(['rsync', '-a', '--ignore-existing', str(static)+'/',
-                    str(ROOT/'frontend/.next/static')+'/'], check=True)
     activate(ROOT, candidate, previous)
 
 
@@ -223,7 +260,7 @@ def main():
     install_args = sub.add_parser('install')
     install_args.add_argument('bundle', type=Path)
     install_args.add_argument('sha256')
-    for cmd in [install_args, sub.add_parser('rollback')]:
+    for cmd in [install_args, sub.add_parser('rollback'), sub.add_parser('repair-static')]:
         cmd.add_argument('--approved', action='store_true', required=True)
     args = parser.parse_args()
     if args.operation == 'build':
@@ -236,6 +273,12 @@ def main():
             require(directory.is_dir() and directory.resolve() == directory, 'Unexpected live path')
         check_processes()
         health()
+        if args.operation == 'repair-static':
+            for target in [BACK, FRONT]:
+                require((ROOT/target/'REVISION').read_text() == REV, 'Wrong active release')
+            changed = publish_static(ROOT/FRONT, existing_only=True)
+            print(f'Static permissions changed: {changed}')
+            return
         previous = ROOT/'.g0005-previous'
         with tempfile.TemporaryDirectory(prefix='.g0005-stage-', dir=ROOT) as temp:
             if args.operation == 'install':

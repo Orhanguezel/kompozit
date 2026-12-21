@@ -1,4 +1,4 @@
-"""Run with python3 -B backend/scripts/test_gallery_release.py in an external TMPDIR."""
+"""Run with TMPDIR="$HOME/tmp" python3 -B backend/scripts/test_gallery_release.py."""
 import io
 import os
 from pathlib import Path
@@ -13,7 +13,8 @@ import gallery_release as release
 class GalleryReleaseTest(unittest.TestCase):
     def setUp(self):
         tmp = Path(os.environ['TMPDIR']).resolve(strict=True)
-        self.assertTrue(tmp.is_relative_to('/mnt/projeler/Calisma-Alani/orhan/tmp'))
+        self.assertTrue(tmp.is_relative_to((Path.home()/'tmp').resolve(strict=True)))
+        self.assertFalse(tmp.is_relative_to('/mnt/projeler'))
         folder = tempfile.TemporaryDirectory(prefix='proje.', dir=tmp)
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
@@ -111,11 +112,63 @@ class GalleryReleaseTest(unittest.TestCase):
         seed.assert_called_once_with(stage/release.SEED)
         self.assertEqual((self.root/release.BACK/'REVISION').read_text(), release.REV)
         self.assertTrue((assets/'chunks/current.js').is_file())
+        self.assertEqual(assets.stat().st_mode & 0o555, 0o555)
+        self.assertEqual((assets/'chunks').stat().st_mode & 0o555, 0o555)
         self.assertEqual((assets/'old.js').read_text(), 'prior')
         self.assertEqual(list(unrelated.iterdir()), [])
         release.activate(self.root, self.previous, self.root/'replaced')
         self.verify_pair('live')
         self.assertEqual(restart.call_count, 2)
+
+    def test_private_stage_and_existing_assets_are_web_readable(self):
+        web = self.root/release.FRONT
+        source = web/release.WEB/'.next/static'
+        public = self.root/'frontend/.next/static'
+        (source/'chunks').mkdir(parents=True)
+        (public/'chunks').mkdir(parents=True)
+        for folder in (source, source/'chunks', public, public/'chunks'):
+            folder.chmod(0o700)
+        private = web/release.WEB/'.env.production'
+        private.touch(mode=0o600)
+        old = public/'chunks/old.js'
+        old.write_text('old')
+        for file in (source/'chunks/app.js', source/'chunks/app.css', public/'chunks/app.js'):
+            file.write_text('asset')
+            file.chmod(0o600)
+        with patch.object(release, 'ROOT', self.root):
+            release.publish_static(web)
+            for folder in (public, public/'chunks'):
+                self.assertEqual(folder.stat().st_mode & 0o777, 0o755)
+            for file in (public/'chunks/app.js', public/'chunks/app.css'):
+                self.assertEqual(file.stat().st_mode & 0o777, 0o644)
+            self.assertEqual(old.read_text(), 'old')
+            self.assertEqual(private.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(source.stat().st_mode & 0o777, 0o700)
+            (public/'chunks').chmod(0o700)
+            with patch.object(release.subprocess, 'run') as command:
+                self.assertEqual(release.publish_static(web, existing_only=True), 1)
+                self.assertEqual(release.publish_static(web, existing_only=True), 0)
+                command.assert_not_called()
+
+    def test_repair_rejects_missing_mismatched_or_linked_files_before_changes(self):
+        web = self.root/release.FRONT
+        source = web/release.WEB/'.next/static'
+        public = self.root/'frontend/.next/static'
+        source.mkdir(parents=True)
+        public.mkdir(parents=True, mode=0o700)
+        (source/'app.js').write_text('wanted')
+        target = public/'app.js'
+        with patch.object(release, 'ROOT', self.root):
+            with self.assertRaisesRegex(RuntimeError, 'Missing deployed'):
+                release.publish_static(web, existing_only=True)
+            target.write_text('wrong')
+            with self.assertRaisesRegex(RuntimeError, 'content mismatch'):
+                release.publish_static(web, existing_only=True)
+            target.unlink()
+            target.symlink_to(source/'app.js')
+            with self.assertRaisesRegex(RuntimeError, 'Unsafe static'):
+                release.publish_static(web, existing_only=True)
+        self.assertEqual(public.stat().st_mode & 0o777, 0o700)
 
     @patch.object(release, 'seed_table')
     def test_invalid_archive_never_touches_schema(self, seed):
