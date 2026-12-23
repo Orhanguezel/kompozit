@@ -1,0 +1,16 @@
+{
+  "adimlar": [
+    {
+      "ad": "Sunucu derlemesi",
+      "komut": "cd backend && bun install --frozen-lockfile && bun run build"
+    },
+    {
+      "ad": "Site tip denetimi, derleme ve kısa testler",
+      "komut": "cd frontend && bun install --frozen-lockfile && bun run type-check && bun run build && bun run test:smoke:home-content:offline && bun run test:smoke:home-api:offline"
+    },
+    {
+      "ad": "Panel derlemesi",
+      "komut": "cd admin_panel && bun install --frozen-lockfile && bun run build"
+    }
+  ]
+}
