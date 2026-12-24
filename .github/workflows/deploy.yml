@@ -2,7 +2,7 @@
 # Manual only (workflow_dispatch). Push-triggered deploys were removed 2026-09-25:
 # the job had failed on every run since June and a push must never restart prod.
 # Live deploys use Ensotek/scripts/deploy-checklist-frontend.sh (static merge before restart).
-# Builds frontend + admin_panel + backend
+# Builds frontend + backend (site panel retired: managed from ERP)
 # Deploys via SSH to same VPS as Ensotek
 #
 # Required GitHub Secrets:
@@ -62,12 +62,6 @@ jobs:
           bun run test:smoke:home-content:offline
           bun run test:smoke:home-api:offline
 
-      - name: Install & build kompozit_admin_panel
-        working-directory: admin_panel
-        run: |
-          bun install --frozen-lockfile || bun install
-          bun run build
-
       - name: Upload backend artifact
         uses: actions/upload-artifact@v4
         with:
@@ -91,18 +85,6 @@ jobs:
             frontend/Dockerfile
           retention-days: 1
 
-      - name: Upload admin panel artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: kompozit-admin-dist
-          path: |
-            admin_panel/.next/standalone/
-            admin_panel/.next/static/
-            admin_panel/public/
-            admin_panel/package.json
-            admin_panel/ecosystem.config.cjs
-          retention-days: 1
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -123,7 +105,7 @@ jobs:
         env:
           SSH: ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -i ~/.ssh/deploy_key ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
         run: |
-          $SSH "mkdir -p /var/www/Ensotek/kompozit_backend /var/www/Ensotek/karbonkompozit /var/www/Ensotek/kompozit_admin_panel"
+          $SSH "mkdir -p /var/www/Ensotek/kompozit_backend /var/www/Ensotek/karbonkompozit"
 
       - name: Deploy kompozit_backend
         env:
@@ -145,15 +127,6 @@ jobs:
             --exclude=node_modules --exclude=.env \
             -e "$RSYNC_SSH" \
             kompozit-frontend-dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/Ensotek/karbonkompozit/
-
-      - name: Deploy kompozit_admin_panel
-        env:
-          RSYNC_SSH: ssh -o ConnectTimeout=30 -o ServerAliveInterval=15 -i ~/.ssh/deploy_key
-        run: |
-          rsync -avz --delete \
-            --exclude=node_modules --exclude=.env \
-            -e "$RSYNC_SSH" \
-            kompozit-admin-dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/Ensotek/kompozit_admin_panel/
 
       - name: Restart services
         uses: appleboy/ssh-action@v1.0.0
@@ -182,15 +155,7 @@ jobs:
               pm2 start ecosystem.config.cjs
             fi
 
-            echo "=== Kompozit Admin Panel ==="
-            cd /var/www/Ensotek/kompozit_admin_panel
-            if pm2 describe kompozit-admin-panel > /dev/null 2>&1; then
-              pm2 restart kompozit-admin-panel
-            else
-              pm2 start ecosystem.config.cjs
-            fi
-
             pm2 save
             echo "=== Health check ==="
             sleep 3
-            ss -ltnp | grep -E "127\.0\.0\.1:(8186|3020|3004)" || true
+            ss -ltnp | grep -E "127\.0\.0\.1:(8186|3020)" || true
