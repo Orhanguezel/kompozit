@@ -1,8 +1,11 @@
 {
+  "ust": [
+    "packages"
+  ],
   "adimlar": [
     {
       "ad": "Site tip denetimi, derleme ve kısa testler",
-      "komut": "cd frontend && bun install --frozen-lockfile && bun run type-check && bun run build && bun run test:smoke:home-content:offline && bun run test:smoke:home-api:offline"
+      "komut": "cd frontend && bun install --frozen-lockfile && ln -sfn kompozit/frontend/node_modules ../../node_modules && bun run type-check && NEXT_PUBLIC_API_URL=https://www.karbonkompozit.com.tr/api NEXT_PUBLIC_SITE_URL=https://www.karbonkompozit.com.tr bun run build && bun run test:smoke:home-content:offline && bun run test:smoke:home-api:offline"
     }
   ]
 }
