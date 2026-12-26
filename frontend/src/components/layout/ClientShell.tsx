@@ -4,6 +4,7 @@ import { LeadEvents } from '../../../../../packages/shared-ui/public/components/
 import dynamic from 'next/dynamic';
 import { useLocale } from 'next-intl';
 import { ConsentGate } from '../../../../../packages/shared-ui/public/components/analytics/ConsentGate';
+import { WhatsAppButton } from '@/components/widgets/WhatsAppButton';
 import { MoeAdClickCapture } from '@/components/analytics/MoeAdClickCapture';
 
 // Public tag destinations returned by MOE's Google Ads conversion actions.
@@ -35,13 +36,6 @@ const GoogleTagManager = dynamic(
     ),
   { ssr: false },
 );
-const WhatsAppButton = dynamic(
-  () =>
-    import('@/components/widgets/WhatsAppButton').then(
-      (m) => m.WhatsAppButton,
-    ),
-  { ssr: false },
-);
 
 export function ClientShell({ whatsappPhone }: { whatsappPhone?: string }) {
   const locale = useLocale();
@@ -50,11 +44,19 @@ export function ClientShell({ whatsappPhone }: { whatsappPhone?: string }) {
       <MoeAdClickCapture />
       <ScrollToTop />
       <WebVitals />
-      <ConsentGate locale={locale} advertising>
-        <LeadEvents measurementId={process.env.NEXT_PUBLIC_GA_ID || ""} locale={locale} adsConversions={adsConversions} />
-        {process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === 'gtm' || !process.env.NEXT_PUBLIC_GA_ID ? <GoogleTagManager /> : <GoogleAnalytics />}
-      </ConsentGate>
-      <WhatsAppButton phone={whatsappPhone} />
+      <div className="contact-dock pointer-events-none fixed z-40 flex flex-col items-start gap-3">
+        <WhatsAppButton phone={whatsappPhone} />
+        <ConsentGate locale={locale} advertising>
+          <LeadEvents
+            measurementId={process.env.NEXT_PUBLIC_GA_ID || ''}
+            locale={locale}
+            adsConversions={adsConversions}
+          />
+          {process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER === 'gtm' || !process.env.NEXT_PUBLIC_GA_ID
+            ? <GoogleTagManager />
+            : <GoogleAnalytics />}
+        </ConsentGate>
+      </div>
     </>
   );
 }
