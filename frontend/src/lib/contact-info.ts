@@ -7,6 +7,12 @@ export type ParsedContactInfo = {
   address: string;
   phone: string;
   whatsapp: string;
+  whatsappEnabled: boolean;
+  whatsappMessage: string;
+  secondaryPhone: string;
+  secondaryEmail: string;
+  city: string;
+  country: string;
   email: string;
   hours: string;
   mapsEmbedUrl: string;
@@ -27,6 +33,12 @@ const DEFAULTS: ParsedContactInfo = {
   address: '',
   phone: '',
   whatsapp: '',
+  whatsappEnabled: false,
+  whatsappMessage: '',
+  secondaryPhone: '',
+  secondaryEmail: '',
+  city: '',
+  country: '',
   email: '',
   hours: '',
   mapsEmbedUrl: '',
@@ -50,10 +62,16 @@ export function parseContactSettingValue(value: unknown): ParsedContactInfo {
     companyName: String(raw.company_name ?? DEFAULTS.companyName),
     address: String(raw.address ?? DEFAULTS.address),
     phone: String(raw.phone ?? DEFAULTS.phone),
-    whatsapp: String(raw.whatsapp ?? raw.phone ?? DEFAULTS.whatsapp),
+    whatsapp: String(raw.whatsapp ?? DEFAULTS.whatsapp),
+    whatsappEnabled: raw.whatsapp_enabled === undefined || raw.whatsapp_enabled === true,
+    whatsappMessage: typeof raw.whatsapp_message === 'string' ? raw.whatsapp_message : '',
+    secondaryPhone: String(raw.phone_2 ?? ''),
+    secondaryEmail: String(raw.email_2 ?? ''),
+    city: String(raw.city ?? ''),
+    country: String(raw.country ?? ''),
     email: String(raw.email ?? DEFAULTS.email),
     hours: String(raw.working_hours ?? raw.hours ?? DEFAULTS.hours),
-    mapsEmbedUrl: extractMapsSrc(String(raw.maps_embed_url ?? '')),
+    mapsEmbedUrl: extractMapsSrc(String(raw.maps_embed_url ?? raw.map_url ?? '')),
   };
 }
 
@@ -103,29 +121,13 @@ export async function fetchParsedContactInfo(
   locale: string,
   options?: { revalidate?: number },
 ): Promise<ParsedContactInfo> {
-  try {
-    const [contactRow, hoursRow] = await Promise.all([
-      fetchSetting('contact_info', '*', {
-        revalidate: options?.revalidate ?? 3600,
-      }),
-      fetchSetting('businessHours', '*', {
-        revalidate: options?.revalidate ?? 3600,
-      }),
-    ]);
-    const parsed = contactRow?.value ? parseContactSettingValue(contactRow.value) : { ...DEFAULTS };
-    return {
-      ...parsed,
-      hours: parseBusinessHoursSettingValue(hoursRow?.value, locale) || parsed.hours,
-    };
-  } catch {
-    try {
-      const row = await fetchSetting('contact_info', locale, {
-        revalidate: options?.revalidate ?? 3600,
-      });
-      if (!row?.value) return { ...DEFAULTS };
-      return parseContactSettingValue(row.value);
-    } catch {
-      return { ...DEFAULTS };
-    }
-  }
+  const [contactRow, hoursRow] = await Promise.all([
+    fetchSetting('contact_info', '*', options),
+    fetchSetting('businessHours', '*', options),
+  ]);
+  const parsed = contactRow?.value ? parseContactSettingValue(contactRow.value) : { ...DEFAULTS };
+  return {
+    ...parsed,
+    hours: parsed.hours || parseBusinessHoursSettingValue(hoursRow?.value, locale),
+  };
 }

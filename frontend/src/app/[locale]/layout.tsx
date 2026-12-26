@@ -217,7 +217,7 @@ export default async function LocaleLayout({
   const companyProfile = readSettingValue(companyProfileSetting);
   const footerContactInfo = {
     ...contactInfo,
-    companyName: asStr(companyProfile.company_name) || contactInfo.companyName,
+    companyName: contactInfo.companyName || asStr(companyProfile.company_name),
   };
   const footerContent = readSettingValue(footerContentSetting);
   const siteUrl = siteUrlBase();
@@ -295,7 +295,11 @@ export default async function LocaleLayout({
             contactInfo={footerContactInfo}
             footerContent={footerContent}
           />
-          <ClientShell whatsappPhone={contactInfo.whatsapp || contactInfo.phone} />
+          <ClientShell whatsapp={{
+            phone: contactInfo.whatsapp,
+            enabled: contactInfo.whatsappEnabled,
+            message: contactInfo.whatsappMessage,
+          }} />
           <DeferredToaster />
         </NextIntlClientProvider>
       </body>

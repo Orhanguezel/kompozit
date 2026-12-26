@@ -1,13 +1,12 @@
-export function WhatsAppButton({ phone }: { phone?: string }) {
-  const value = (phone || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.trim();
-  if (!value || !/^\+?[\d ().-]+$/.test(value)) return null;
+import { whatsappLink } from '@/lib/whatsapp';
+import type { WhatsAppSettings } from '@/lib/whatsapp';
 
-  const digits = value.replace(/\D/g, '').replace(/^00/, '');
-  if (!/^[1-9]\d{6,14}$/.test(digits)) return null;
-
+export function WhatsAppButton(settings: WhatsAppSettings) {
+  const href = whatsappLink(settings);
+  if (!href) return null;
   return (
     <a
-      href={`https://wa.me/${digits}`}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"

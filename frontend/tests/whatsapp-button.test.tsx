@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { whatsappLink } from '../src/lib/whatsapp';
 import { WhatsAppButton } from '../src/components/widgets/WhatsAppButton';
 
 function render(phone: string) {
@@ -14,6 +15,21 @@ describe('Floating WhatsApp link', () => {
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain('<svg');
+  });
+
+  test('honors visibility and encodes the optional message without sending it', () => {
+    const phone = '+1 202 555 0100';
+    const message = 'Çay & kahve?';
+    expect(renderToStaticMarkup(<WhatsAppButton phone={phone} enabled={false} />)).toBe('');
+    expect(renderToStaticMarkup(<WhatsAppButton phone={phone} message={message} />))
+      .toContain('href="https://wa.me/12025550100?text=' + encodeURIComponent(message) + '"');
+    expect(renderToStaticMarkup(<WhatsAppButton enabled />)).toBe('');
+  });
+
+  test('product links and the widget use the same visibility and number rules', () => {
+    const settings = { phone: '00 49 30 1234 5678', message: 'A & B — Bilgi' };
+    expect(whatsappLink({ ...settings, enabled: false })).toBe('');
+    expect(whatsappLink(settings)).toBe('https://wa.me/493012345678?text=' + encodeURIComponent(settings.message));
   });
 
   test('uses the supplied number and normalizes international prefixes', () => {

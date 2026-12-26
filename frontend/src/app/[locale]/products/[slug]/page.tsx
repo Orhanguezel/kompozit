@@ -15,6 +15,7 @@ import { ProductGallery } from '@/components/products/ProductGallery';
 import { productGallery } from '@/features/products/gallery';
 import { fetchRelatedContent } from '@/lib/related-content';
 import { fetchParsedContactInfo } from '@/lib/contact-info';
+import { whatsappLink } from '@/lib/whatsapp';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { ProductDescription } from '@/components/products/ProductDescription';
 import { RelatedLinks } from '@/components/seo/RelatedLinks';
@@ -86,11 +87,12 @@ export default async function ProductDetailPage({
   ]);
   const localeKey = locale.startsWith('en') ? 'en' : 'tr';
   const phoneDigits = String(contactInfo?.phone ?? '').replace(/[^\d+]/g, '');
-  const whatsappDigits = String(contactInfo?.whatsapp ?? '').replace(/\D/g, '');
   const phoneHref = phoneDigits ? `tel:${phoneDigits}` : null;
-  const whatsappHref = whatsappDigits
-    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(`${product.title} — ${tProd('quickQuote.whatsappMessage')}`)}`
-    : null;
+  const whatsappHref = whatsappLink({
+    phone: contactInfo.whatsapp,
+    enabled: contactInfo.whatsappEnabled,
+    message: `${product.title} — ${contactInfo.whatsappMessage.trim() || tProd('quickQuote.whatsappMessage')}`,
+  });
   const faqEntries = productFaqData[slug]?.[localeKey] ?? [];
   const breadcrumbs = [
     { label: t('nav.home'), href: localizedPath(locale, '/') },

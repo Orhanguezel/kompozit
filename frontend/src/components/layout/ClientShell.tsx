@@ -37,7 +37,9 @@ const GoogleTagManager = dynamic(
   { ssr: false },
 );
 
-export function ClientShell({ whatsappPhone }: { whatsappPhone?: string }) {
+type WidgetSettings = { phone: string; enabled: boolean; message: string };
+
+export function ClientShell({ whatsapp }: { whatsapp: WidgetSettings }) {
   const locale = useLocale();
   return (
     <>
@@ -45,7 +47,7 @@ export function ClientShell({ whatsappPhone }: { whatsappPhone?: string }) {
       <ScrollToTop />
       <WebVitals />
       <div className="contact-dock pointer-events-none fixed z-40 flex flex-col items-start gap-3">
-        <WhatsAppButton phone={whatsappPhone} />
+        <WhatsAppButton {...whatsapp} />
         <ConsentGate locale={locale} advertising>
           <LeadEvents
             measurementId={process.env.NEXT_PUBLIC_GA_ID || ''}

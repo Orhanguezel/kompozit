@@ -52,7 +52,7 @@ export function ContactPage({ locale, info, labels, preselectedProduct }: Contac
                   </h2>
 
                   <div className="space-y-9">
-                    {(info.companyName || info.address) && (
+                    {(info.companyName || info.address || info.city || info.country) && (
                       <div>
                         <p className="mb-4 text-[10px] font-bold uppercase tracking-[2px] text-[var(--color-text-muted)]">
                           {labels.addressLabel}
@@ -65,36 +65,41 @@ export function ContactPage({ locale, info, labels, preselectedProduct }: Contac
                             </>
                           )}
                           {info.address}
+                          {(info.city || info.country) && <span className="block">{[info.city, info.country].filter(Boolean).join(', ')}</span>}
                         </p>
                       </div>
                     )}
 
                     <div className="grid gap-7">
-                      {info.phone && (
+                      {(info.phone || info.secondaryPhone) && (
                         <div>
                           <p className="mb-4 text-[10px] font-bold uppercase tracking-[2px] text-[var(--color-text-muted)]">
                             {labels.phoneLabel}
                           </p>
-                          <a
-                            href={`tel:${info.phone.replace(/\s/g, '')}`}
-                            className="font-display text-xl tracking-[1.5px] text-[var(--gold)] transition-colors hover:text-[var(--color-text-primary)]"
-                          >
-                            {info.phone}
-                          </a>
+                          {[...new Set([info.phone, info.secondaryPhone].filter(Boolean))].map(value => (
+                            <a key={value}
+                              href={`tel:${value.replace(/\s/g, '')}`}
+                              className="block font-display text-xl tracking-[1.5px] text-[var(--gold)] transition-colors hover:text-[var(--color-text-primary)]"
+                            >
+                              {value}
+                            </a>
+                          ))}
                         </div>
                       )}
 
-                      {info.email && (
+                      {(info.email || info.secondaryEmail) && (
                         <div>
                           <p className="mb-4 text-[10px] font-bold uppercase tracking-[2px] text-[var(--color-text-muted)]">
                             {labels.emailLabel}
                           </p>
-                          <a
-                            href={`mailto:${info.email}`}
-                            className="block max-w-full break-words font-display text-base tracking-[0.6px] text-[var(--color-text-primary)] transition-colors hover:text-[var(--gold)]"
-                          >
-                            {info.email}
-                          </a>
+                          {[...new Set([info.email, info.secondaryEmail].filter(Boolean))].map(value => (
+                            <a key={value}
+                              href={`mailto:${value}`}
+                              className="block max-w-full break-words font-display text-base tracking-[0.6px] text-[var(--color-text-primary)] transition-colors hover:text-[var(--gold)]"
+                            >
+                              {value}
+                            </a>
+                          ))}
                         </div>
                       )}
                     </div>
