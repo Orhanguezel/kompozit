@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import guides from '@/seo/page-guides.json';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { APP_NAME } from '@/lib/brand-name';
 import { JsonLd, jsonld, localizedPath, localizedUrl } from '@/seo';
 import { galleryPath } from '@/features/gallery/sole-gallery';
@@ -17,12 +18,7 @@ export async function PageGuide({ locale, pageKey }: { locale: string; pageKey: 
     <section className="relative section-py bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)]" data-page-guide={pageKey}>
       <div className="mx-auto max-w-5xl space-y-8 px-6 lg:px-12">
         <h2 className="text-2xl font-semibold sm:text-3xl">{heading}</h2>
-        {entries.map(([question, answer]) => (
-          <div key={question} className="space-y-3" data-guide-answer>
-            <h3 className="text-xl font-semibold">{question}</h3>
-            <p className="leading-8 text-[var(--color-text-secondary)]">{answer}</p>
-          </div>
-        ))}
+        <FaqAccordion items={entries.map(([question, answer]) => ({ question, answer }))} />
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           {links.filter(([key]) => key !== pageKey).map(([key, label]) => <Link key={key} href={key === 'gallery' ? galleryHref : localizedPath(locale, `/${key}`)} className="underline underline-offset-4">{label}</Link>)}
         </div>

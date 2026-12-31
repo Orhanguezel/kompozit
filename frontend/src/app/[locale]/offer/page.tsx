@@ -1,4 +1,5 @@
 import { PageGuide } from '@/components/seo/PageGuide';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import 'server-only';
 
 import { getTranslations } from 'next-intl/server';
@@ -110,16 +111,7 @@ export default async function OfferPage({
         </div>
         <section className="mt-12 border border-[var(--color-border)] bg-[var(--color-surface)] p-8 shadow-[0_18px_60px_rgba(0,0,0,0.06)] dark:bg-[var(--color-surface-muted)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
           <h2 className="text-2xl font-bold tracking-tight">{t('offer.faq.title')}</h2>
-          <div className="mt-6 space-y-5">
-            {faqEntries.map((item) => (
-              <article key={item.question} className="border-t border-[var(--color-border)] pt-5 first:border-t-0 first:pt-0">
-                <h3 className="text-base font-bold tracking-tight">{item.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                  {item.answer}
-                </p>
-              </article>
-            ))}
-          </div>
+          <FaqAccordion className="mt-6" items={faqEntries} />
         </section>
         </div>
       </div>

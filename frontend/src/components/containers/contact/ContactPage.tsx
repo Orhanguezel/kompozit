@@ -1,4 +1,5 @@
 import { PageGuide } from '@/components/seo/PageGuide';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { ContactFormSection } from '@/components/sections/ContactFormSection';
 import { Reveal } from '@/components/motion/Reveal';
 import type { ParsedContactInfo } from '@/lib/contact-info';
@@ -174,20 +175,9 @@ export function ContactPage({ locale, info, labels, preselectedProduct }: Contac
                 </div>
               </Reveal>
 
-              <div className="space-y-2">
-                {labels.faqItems.map((item, index) => (
-                  <Reveal key={item.question} delay={(index + 1) * 50}>
-                    <dl className="border-b border-[var(--color-border)] px-8 py-10 transition-all hover:bg-[color-mix(in_srgb,var(--color-gold)_4%,transparent)]">
-                      <dt className="font-display text-[1.4rem] uppercase tracking-[3px] text-[var(--color-text-primary)] transition-colors">
-                        {item.question}
-                      </dt>
-                      <dd className="mt-6 text-base font-light leading-relaxed text-[var(--color-text-secondary)] transition-colors">
-                        {item.answer}
-                      </dd>
-                    </dl>
-                  </Reveal>
-                ))}
-              </div>
+              <Reveal>
+                <FaqAccordion items={labels.faqItems} />
+              </Reveal>
             </section>
           )}
         </div>
