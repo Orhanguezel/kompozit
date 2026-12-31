@@ -58,12 +58,12 @@ async function buildMetadata({
       product.meta_title ||
       (locale.startsWith('en')
         ? `${product.title} - Composite Part Details and Quote`
-        : `${product.title} - Kompozit Parca Detayi ve Teklif`),
+        : `${product.title} - Kompozit Parça Detayı ve Teklif`),
     description:
       product.meta_description ||
       (locale.startsWith('en')
         ? `Review ${product.title} for composite applications, including technical scope, production fit and project-specific quotation details.`
-        : `${product.title} icin teknik kapsam, uretim uygunlugu ve proje bazli teklif detaylarini inceleyin.`),
+        : `${product.title} için teknik kapsam, üretim uygunluğu ve proje bazlı teklif detaylarını inceleyin.`),
     ogImage: ogImg,
     includeLocaleAlternates: false,
   });
@@ -128,7 +128,7 @@ export default async function ProductDetailPage({
       url: localizedUrl(locale, `/products/${slug}`),
       brand: APP_NAME,
       manufacturer: APP_NAME,
-      category: product.category?.name || (localeKey === 'en' ? 'Composite parts' : 'Kompozit parcalar'),
+      category: product.category?.name || (localeKey === 'en' ? 'Composite parts' : 'Kompozit parçalar'),
       sku: product.product_code || product.sku,
     }),
     jsonld.breadcrumb(

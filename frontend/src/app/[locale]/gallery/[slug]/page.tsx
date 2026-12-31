@@ -59,7 +59,7 @@ async function buildMetadata({
       gallery.description ||
       (locale.startsWith('en')
         ? `${gallery.title}. Review visuals from composite production steps, project details and completed applications.`
-        : `${gallery.title}. Kompozit uretim adimlari, proje detaylari ve tamamlanan uygulamalardan gorselleri inceleyin.`),
+        : `${gallery.title}. Kompozit üretim adımları, proje detayları ve tamamlanan uygulamalardan görselleri inceleyin.`),
     ogImage: catalogCover || gallery.cover_image_url || gallery.cover_image_url_resolved || gallery.cover_image,
     includeLocaleAlternates: false,
   });

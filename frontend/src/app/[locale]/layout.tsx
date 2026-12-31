@@ -234,7 +234,7 @@ export default async function LocaleLayout({
       url: siteUrl,
       logo: orgLogoUrl,
       description:
-        'Karbon fiber, CTP / FRP ve hibrit kompozit urun uretimi yapan bagimsiz endustriyel kompozit ureticisi.',
+        'Karbon fiber, CTP / FRP ve hibrit kompozit ürün üretimi yapan bağımsız endüstriyel kompozit üreticisi.',
       email: asStr(contactInfo.email) || undefined,
       telephone: asStr(contactInfo.phone) || undefined,
       address: asStr(contactInfo.address) || undefined,
@@ -250,7 +250,7 @@ export default async function LocaleLayout({
     jsonld.website({
       name: resolveBrandName(branding.brand_name, companyProfile.company_name, logoAlt),
       url: siteUrl,
-      description: 'Endustriyel kompozit uretim ve B2B proje cozumleri.',
+      description: 'Endüstriyel kompozit üretim ve B2B proje çözümleri.',
       publisher: { '@id': `${siteUrl}#/schema/organization` },
       inLanguage: ['tr', 'en'],
     }),

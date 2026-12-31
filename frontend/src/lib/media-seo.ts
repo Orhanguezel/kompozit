@@ -29,10 +29,10 @@ const GENERIC_TERMS = new Set([
 
 const KIND_LABELS: Record<'tr' | 'en', Record<MediaKind, string>> = {
   tr: {
-    product: 'kompozit urun gorseli',
-    gallery: 'uygulama galerisi gorseli',
-    'gallery-cover': 'galeri kapak gorseli',
-    blog: 'blog kapak gorseli',
+    product: 'kompozit ürün görseli',
+    gallery: 'uygulama galerisi görseli',
+    'gallery-cover': 'galeri kapak görseli',
+    blog: 'blog kapak görseli',
   },
   en: {
     product: 'composite product visual',

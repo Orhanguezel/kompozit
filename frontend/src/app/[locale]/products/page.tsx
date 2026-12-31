@@ -84,7 +84,7 @@ export async function generateMetadata({
     fallback: {
       title: locale.startsWith('en')
         ? `${t('title')} - Carbon Fiber, FRP and Fiberglass Parts`
-        : `${t('title')} - Karbon Fiber, CTP ve Cam Elyaf Parcalar`,
+        : `${t('title')} - Karbon Fiber, CTP ve Cam Elyaf Parçalar`,
       description: seoT('productsDescription'),
     },
     noIndex: Boolean(tag || (category && !validCategory)),
@@ -203,7 +203,7 @@ export default async function ProductsPage({
                 <p className="mt-6 text-sm font-light text-[var(--silver)] max-w-md mx-auto">
                   {locale === 'en'
                     ? 'Sample product lines are being synchronized. Contact our team for immediate technical specs.'
-                    : 'Urun hatlari senkronize ediliyor. Teknik detaylar ve teklif icin dogrudan iletisime gecebilirsiniz.'}
+                    : 'Ürün hatları senkronize ediliyor. Teknik detaylar ve teklif için doğrudan iletişime geçebilirsiniz.'}
                 </p>
               </div>
             )}

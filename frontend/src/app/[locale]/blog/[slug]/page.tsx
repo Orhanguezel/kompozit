@@ -56,12 +56,12 @@ async function buildMetadata({
       post.meta_title ||
       (locale.startsWith('en')
         ? `${post.title} - Composite Engineering Insight`
-        : `${post.title} - Kompozit Muhendislik Notu`),
+        : `${post.title} - Kompozit Mühendislik Notu`),
     description:
       post.meta_description ||
       (locale.startsWith('en')
         ? `${post.title}. Read technical guidance on material selection, production methods and industrial composite applications.`
-        : `${post.title}. Malzeme secimi, uretim yontemleri ve endustriyel kompozit uygulamalari icin teknik icerigi inceleyin.`),
+        : `${post.title}. Malzeme seçimi, üretim yöntemleri ve endüstriyel kompozit uygulamaları için teknik içeriği inceleyin.`),
     ogImage: getPostImage(post),
     openGraphType: 'article',
     includeLocaleAlternates: false,

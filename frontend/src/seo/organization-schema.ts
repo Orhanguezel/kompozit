@@ -14,8 +14,8 @@ function knowsAboutForLocale(locale: string): string[] {
     : [
         'Karbon fiber takviyeli kompozit',
         'Cam elyaf / CTP (FRP) kompozit',
-        'Endustriyel kompozit uretim',
-        'B2B ozel parca ve muhafaza',
+        'Endüstriyel kompozit üretim',
+        'B2B özel parça ve muhafaza',
       ];
 }
 

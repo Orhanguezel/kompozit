@@ -44,7 +44,7 @@ export async function generateMetadata({
     fallback: {
       title: locale.startsWith('en')
         ? `${t('title')} - Composite Engineering and Production Insights`
-        : `${t('title')} - Kompozit Muhendislik ve Uretim Notlari`,
+        : `${t('title')} - Kompozit Mühendislik ve Üretim Notları`,
       description: seoT('blogDescription'),
     },
   });
@@ -108,7 +108,7 @@ export default async function BlogPage({
                 <p className="mt-4 text-sm text-[var(--color-text-muted)] opacity-70">
                   {locale === 'en'
                     ? 'Our engineering blog is being updated with the latest composite trend sheets.'
-                    : 'Muhendislik blogumuz kompozit sektorundeki en yeni teknik raporlarla guncelleniyor.'}
+                    : 'Mühendislik blogumuz kompozit sektöründeki en yeni teknik raporlarla güncelleniyor.'}
                 </p>
               </div>
             )}

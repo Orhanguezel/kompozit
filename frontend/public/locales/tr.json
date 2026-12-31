@@ -17,7 +17,7 @@
     "home": "Ana sayfa"
   },
   "footer": {
-    "description": "Karbon fiber, CTP ve cam elyaf kompozit uretiminde endustriyel cozumler.",
+    "description": "Karbon fiber, CTP ve cam elyaf kompozit üretiminde endüstriyel çözümler.",
     "rights": "Tüm hakları saklıdır",
     "privacy": "Gizlilik Politikası",
     "terms": "Kullanım Koşulları",
@@ -47,8 +47,8 @@
     "contactUs": "Bize Ulaşın",
     "backToTop": "Yukarı",
     "requestOffer": "Teklif Al",
-    "offerCtaTitle": "Kompozit Projeniz Icin Teknik Teklif Olusturalim",
-    "offerCtaDescription": "Karbon fiber, CTP ve cam elyaf tabanli uygulamalariniz icin malzeme secimi, proses, miktar ve termin beklentisini birlikte netlestirip proje bazli teklif hazirlayalim.",
+    "offerCtaTitle": "Kompozit Projeniz İçin Teknik Teklif Oluşturalım",
+    "offerCtaDescription": "Karbon fiber, CTP ve cam elyaf tabanlı uygulamalarınız için malzeme seçimi, proses, miktar ve termin beklentisini birlikte netleştirip proje bazlı teklif hazırlayalım.",
     "freeOfObligation": "Ücretsiz ve bağlayıcı değildir",
     "send": "Gönder",
     "name": "Ad Soyad",
@@ -70,10 +70,10 @@
   "home": {
     "hero": {
       "title": "Endüstriyel Dünya İçin <em>Mühendislik</em> Sanatı",
-      "subtitle": "Karbon fiber ve ileri kompozit teknolojilerinde, yaratici tasarimi endustriyel disiplinle birlestiriyor; projenizi numuneden seri uretime tasiyoruz.",
+      "subtitle": "Karbon fiber ve ileri kompozit teknolojilerinde, yaratıcı tasarımı endüstriyel disiplinle birleştiriyor; projenizi numuneden seri üretime taşıyoruz.",
       "cta": "Ürünleri Keşfet",
       "ctaSecondary": "Teklif Al",
-      "badge": "B2B Kompozit Uretim",
+      "badge": "B2B Kompozit Üretim",
       "workflowLabel": "Kompozit İş Akışı",
       "workflowTitle": "Projenize uygun malzeme ve üretim akışı",
       "workflowBadgeTitle": "Hızlı",
@@ -107,7 +107,7 @@
     },
     "products": {
       "title": "Ürünlerimiz",
-      "subtitle": "Mukavemet, hafiflik, kimyasal dayanim ve proses ihtiyacina gore gelistirilen kompozit urun gruplari",
+      "subtitle": "Mukavemet, hafiflik, kimyasal dayanım ve proses ihtiyacına göre geliştirilen kompozit ürün grupları",
       "sectionLabel": "Ürün Kataloğu"
     },
     "whyUs": {
@@ -325,7 +325,7 @@
   },
   "products": {
     "title": "Ürünlerimiz",
-    "description": "Karbon fiber, CTP ve cam elyaf kompozit urunler; hafiflik, dayanim, yuzey kalitesi ve proses tekrarlanabilirligi gerektiren B2B uygulamalar icin gelistirildi.",
+    "description": "Karbon fiber, CTP ve cam elyaf kompozit ürünler; hafiflik, dayanım, yüzey kalitesi ve proses tekrarlanabilirliği gerektiren B2B uygulamalar için geliştirildi.",
     "categories": "Kategoriler",
     "allCategories": "Tüm Kategoriler",
     "search": "Ürün Ara...",
@@ -345,7 +345,7 @@
       "detailBody": "Bu ürün sayfasını referans göstererek iletişim formundan yazın; teknik ekibimiz detaylı değerlendirme yapar.",
       "reliability": {
         "title": "Üretim disiplini",
-        "desc": "Tekrarlanabilir B2B teslim beklentileriyle hizali uretim ve kalite kontrol."
+        "desc": "Tekrarlanabilir B2B teslim beklentileriyle hizalı üretim ve kalite kontrol."
       },
       "engineering": {
         "title": "Mühendislik desteği",
@@ -357,7 +357,7 @@
       },
       "logistics": {
         "title": "İhracata uygun sevkiyat",
-        "desc": "Sinir otesi B2B gonderimlere uygun paketleme ve dokumantasyon."
+        "desc": "Sınır ötesi B2B gönderimlere uygun paketleme ve dokümantasyon."
       }
     },
     "quickQuote": {
@@ -398,7 +398,7 @@
   },
   "blog": {
     "title": "Blog",
-    "description": "Kompozit malzemeler, uretim yontemleri, yuzey kalitesi, kaliplama teknikleri ve sektor uygulamalari hakkinda karar destekleyici teknik icerikler.",
+    "description": "Kompozit malzemeler, üretim yöntemleri, yüzey kalitesi, kalıplama teknikleri ve sektör uygulamaları hakkında karar destekleyici teknik içerikler.",
     "noPosts": "Henüz yazı bulunmuyor.",
     "readMore": "Devamını Oku",
     "publishedAt": "Yayın Tarihi",
@@ -495,7 +495,7 @@
     "benefits": {
       "title": "Teklifte Neleri Netleştiriyoruz?",
       "items": {
-        "one": "Malzeme secimi: karbon fiber, CTP, cam elyaf veya hibrit cozumler",
+        "one": "Malzeme seçimi: karbon fiber, CTP, cam elyaf veya hibrit çözümler",
         "two": "Üretim rotası: kalıplama, panel, profil, boru ya da özel parça süreci",
         "three": "Miktar, termin, yüzey beklentisi, kalite ve lojistik planlama"
       }
@@ -581,8 +581,8 @@
   },
   "about": {
     "title": "Hakkımızda",
-    "description": "MOE Kompozit, karbon fiber, CTP ve cam elyaf kompozit alaninda tasarimdan numune dogrulamaya ve seri uretime uzanan uygulama odakli cozumler sunar.",
-    "intro": "Ekibimiz; hafiflik, dayanim, kimyasal direnc, yuzey kalitesi ve proses verimliligi hedeflerini birlikte degerlendirerek farkli sektorler icin kompozit bilesenler gelistirir.",
+    "description": "MOE Kompozit, karbon fiber, CTP ve cam elyaf kompozit alanında tasarımdan numune doğrulamaya ve seri üretime uzanan uygulama odaklı çözümler sunar.",
+    "intro": "Ekibimiz; hafiflik, dayanım, kimyasal direnç, yüzey kalitesi ve proses verimliliği hedeflerini birlikte değerlendirerek farklı sektörler için kompozit bileşenler geliştirir.",
     "label": "Kurumsal",
     "sections": {
       "expertiseTitle": "Ne Yapıyoruz",
@@ -628,7 +628,7 @@
     },
     "sidebar": {
       "partnershipTitle": "İş birliği",
-      "partnershipLead": "Kompozit projenizi baslatmaya hazir misiniz?",
+      "partnershipLead": "Kompozit projenizi başlatmaya hazır mısınız?",
       "partnershipCta": "Teknik teklif talep edin",
       "sectorsHeading": "Uzman olduğumuz sektörler"
     },
@@ -640,8 +640,8 @@
     "terms": "Kullanım Koşulları"
   },
   "seo": {
-    "defaultTitle": "MOE Kompozit | Karbon Fiber, CTP ve Cam Elyaf Kompozit Cozumleri",
-    "defaultDescription": "Karbon fiber, CTP ve cam elyaf kompozit uretiminde muhendislik, numune dogrulama ve seri uretim planlamasi odakli B2B cozumler.",
+    "defaultTitle": "MOE Kompozit | Karbon Fiber, CTP ve Cam Elyaf Kompozit Çözümleri",
+    "defaultDescription": "Karbon fiber, CTP ve cam elyaf kompozit üretiminde mühendislik, numune doğrulama ve seri üretim planlaması odaklı B2B çözümler.",
     "homeDescription": "MOE Kompozit; karbon fiber, CTP ve cam elyaf üretiminde numune, mühendislik ve seri üretim desteği sunan B2B kompozit markasıdır.",
     "productsDescription": "Karbon fiber, CTP ve cam elyaf kompozit ürünleri; hafiflik, dayanım, yüzey kalitesi ve tekrarlanabilir B2B üretim için inceleyin.",
     "referencesDescription": "MOE Kompozit referansları; kurumsal iş birlikleri, uygulama tipleri ve tekrarlanabilir kompozit üretim disiplinini özetler.",

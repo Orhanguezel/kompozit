@@ -8,9 +8,9 @@ type LocaleFaqMap = Record<string, FaqEntry[]>;
 export const productFaqData: Record<string, LocaleFaqMap> = {
   'karbon-fiber-panel-prototipi': {
     tr: [
-      { question: 'Bu panel prototipi hangi uygulamalar icin uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endustriyel panel, kapak ve muhafaza uygulamalari icin referans urun niteligindedir.' },
-      { question: 'Numune uzerinden revizyon yapilabilir mi?', answer: 'Evet. Kalinlik, yuzey ve baglanti detaylari numune fazinda netlestirilebilir.' },
-      { question: 'Seri uretime gecis destekleniyor mu?', answer: 'Prototip dogrulamasi sonrasinda kalip, miktar ve termin planina gore seri uretim modeli olusturulur.' },
+      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için referans ürün niteliğindedir.' },
+      { question: 'Numune üzerinden revizyon yapılabilir mi?', answer: 'Evet. Kalınlık, yüzey ve bağlantı detayları numune fazında netleştirilebilir.' },
+      { question: 'Seri üretime geçiş destekleniyor mu?', answer: 'Prototip doğrulaması sonrasında kalıp, miktar ve termin planına göre seri üretim modeli oluşturulur.' },
     ],
     en: [
       { question: 'Which applications fit this panel prototype?', answer: 'It is a reference product for industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
@@ -20,9 +20,9 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'carbon-fiber-panel-prototype': {
     tr: [
-      { question: 'Bu panel prototipi hangi uygulamalar icin uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endustriyel panel, kapak ve muhafaza uygulamalari icin referans urun niteligindedir.' },
-      { question: 'Numune uzerinden revizyon yapilabilir mi?', answer: 'Evet. Kalinlik, yuzey ve baglanti detaylari numune fazinda netlestirilebilir.' },
-      { question: 'Seri uretime gecis destekleniyor mu?', answer: 'Prototip dogrulamasi sonrasinda kalip, miktar ve termin planina gore seri uretim modeli olusturulur.' },
+      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için referans ürün niteliğindedir.' },
+      { question: 'Numune üzerinden revizyon yapılabilir mi?', answer: 'Evet. Kalınlık, yüzey ve bağlantı detayları numune fazında netleştirilebilir.' },
+      { question: 'Seri üretime geçiş destekleniyor mu?', answer: 'Prototip doğrulaması sonrasında kalıp, miktar ve termin planına göre seri üretim modeli oluşturulur.' },
     ],
     en: [
       { question: 'Which applications fit this panel prototype?', answer: 'It is a reference product for industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
@@ -32,9 +32,9 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'ctp-koruyucu-govde-paneli': {
     tr: [
-      { question: 'CTP panel hangi ortamlar icin uygundur?', answer: 'Kimyasal direnç, saha dayanimi ve koruyucu govde gerektiren endustriyel uygulamalar icin uygundur.' },
-      { question: 'Yuzey kaplama secenekleri var mi?', answer: 'Proje ihtiyacina gore teknik mat veya farkli finish seviyeleri degerlendirilebilir.' },
-      { question: 'Kapak veya muhafaza ailesi olarak gelistirilebilir mi?', answer: 'Evet. Cizim ve kullanim senaryosuna gore ayni urun ailesinde varyantlar olusturulabilir.' },
+      { question: 'CTP panel hangi ortamlar için uygundur?', answer: 'Kimyasal direnç, saha dayanımı ve koruyucu gövde gerektiren endüstriyel uygulamalar için uygundur.' },
+      { question: 'Yüzey kaplama seçenekleri var mı?', answer: 'Proje ihtiyacına göre teknik mat veya farklı finish seviyeleri değerlendirilebilir.' },
+      { question: 'Kapak veya muhafaza ailesi olarak geliştirilebilir mi?', answer: 'Evet. Çizim ve kullanım senaryosuna göre aynı ürün ailesinde varyantlar oluşturulabilir.' },
     ],
     en: [
       { question: 'Which environments suit this FRP panel?', answer: 'It fits industrial body and cover applications that need durability, chemical resistance, and repeatable production.' },
@@ -44,9 +44,9 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'frp-protective-enclosure-panel': {
     tr: [
-      { question: 'CTP panel hangi ortamlar icin uygundur?', answer: 'Kimyasal direnç, saha dayanimi ve koruyucu govde gerektiren endustriyel uygulamalar icin uygundur.' },
-      { question: 'Yuzey kaplama secenekleri var mi?', answer: 'Proje ihtiyacina gore teknik mat veya farkli finish seviyeleri degerlendirilebilir.' },
-      { question: 'Kapak veya muhafaza ailesi olarak gelistirilebilir mi?', answer: 'Evet. Cizim ve kullanim senaryosuna gore ayni urun ailesinde varyantlar olusturulabilir.' },
+      { question: 'CTP panel hangi ortamlar için uygundur?', answer: 'Kimyasal direnç, saha dayanımı ve koruyucu gövde gerektiren endüstriyel uygulamalar için uygundur.' },
+      { question: 'Yüzey kaplama seçenekleri var mı?', answer: 'Proje ihtiyacına göre teknik mat veya farklı finish seviyeleri değerlendirilebilir.' },
+      { question: 'Kapak veya muhafaza ailesi olarak geliştirilebilir mi?', answer: 'Evet. Çizim ve kullanım senaryosuna göre aynı ürün ailesinde varyantlar oluşturulabilir.' },
     ],
     en: [
       { question: 'Which environments suit this FRP panel?', answer: 'It fits industrial body and cover applications that need durability, chemical resistance, and repeatable production.' },
@@ -56,9 +56,9 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'cam-elyaf-servis-kapagi': {
     tr: [
-      { question: 'Bu servis kapagi dis ortam icin uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanimina yonelik hafif, dayanikli kompozit referans kaydidir.' },
-      { question: 'Montaj detaylari uyarlanabilir mi?', answer: 'Menteşe, baglanti ve kenar trim detaylari uygulamaya gore uyarlanabilir.' },
-      { question: 'Teknik teklif icin hangi bilgi gerekir?', answer: 'Olcu, kullanim ortami, beklenen miktar ve teslim hedefi teklif surecini hizlandirir.' },
+      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanımına yönelik hafif, dayanıklı kompozit referans kaydıdır.' },
+      { question: 'Montaj detayları uyarlanabilir mi?', answer: 'Menteşe, bağlantı ve kenar trim detayları uygulamaya göre uyarlanabilir.' },
+      { question: 'Teknik teklif için hangi bilgi gerekir?', answer: 'Ölçü, kullanım ortamı, beklenen miktar ve teslim hedefi teklif sürecini hızlandırır.' },
     ],
     en: [
       { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a reference part for outdoor and corrosive environments that need a lightweight composite cover.' },
@@ -68,9 +68,9 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'fiberglass-service-cover': {
     tr: [
-      { question: 'Bu servis kapagi dis ortam icin uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanimina yonelik hafif, dayanikli kompozit referans kaydidir.' },
-      { question: 'Montaj detaylari uyarlanabilir mi?', answer: 'Menteşe, baglanti ve kenar trim detaylari uygulamaya gore uyarlanabilir.' },
-      { question: 'Teknik teklif icin hangi bilgi gerekir?', answer: 'Olcu, kullanim ortami, beklenen miktar ve teslim hedefi teklif surecini hizlandirir.' },
+      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanımına yönelik hafif, dayanıklı kompozit referans kaydıdır.' },
+      { question: 'Montaj detayları uyarlanabilir mi?', answer: 'Menteşe, bağlantı ve kenar trim detayları uygulamaya göre uyarlanabilir.' },
+      { question: 'Teknik teklif için hangi bilgi gerekir?', answer: 'Ölçü, kullanım ortamı, beklenen miktar ve teslim hedefi teklif sürecini hızlandırır.' },
     ],
     en: [
       { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a reference part for outdoor and corrosive environments that need a lightweight composite cover.' },

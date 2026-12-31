@@ -68,22 +68,22 @@ export function BlogEngagementPanel({ locale, postId, texts, commonTexts }: Prop
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   const captchaLoadingText = locale.startsWith('en')
     ? 'Security verification is loading...'
-    : 'Guvenlik dogrulamasi yukleniyor...';
+    : 'Güvenlik doğrulaması yükleniyor...';
   const captchaPendingText = locale.startsWith('en')
     ? 'Complete the verification box to submit your comment.'
-    : 'Yorumu gondermek icin dogrulama kutusunu tamamlayin.';
+    : 'Yorumu göndermek için doğrulama kutusunu tamamlayın.';
   const captchaLoadFailedText = locale.startsWith('en')
     ? 'Security verification could not be loaded. Disable ad blockers and refresh the page.'
-    : 'Guvenlik dogrulamasi yuklenemedi. Reklam engelleyiciyi kapatip sayfayi yenileyin.';
+    : 'Güvenlik doğrulaması yüklenemedi. Reklam engelleyiciyi kapatıp sayfayı yenileyin.';
   const captchaVerifyFailedText = locale.startsWith('en')
     ? 'Security verification failed.'
-    : 'Guvenlik dogrulamasi basarisiz oldu.';
+    : 'Güvenlik doğrulaması başarısız oldu.';
   const captchaRequiredText = locale.startsWith('en')
     ? 'Complete the security verification before submitting your comment.'
-    : 'Yorumu gondermeden once guvenlik dogrulamasini tamamlayin.';
+    : 'Yorumu göndermeden önce güvenlik doğrulamasını tamamlayın.';
   const captchaBypassText = locale.startsWith('en')
     ? 'Local development mode: security verification is bypassed.'
-    : 'Yerel gelistirme modunda guvenlik dogrulamasi bypass ediliyor.';
+    : 'Yerel geliştirme modunda güvenlik doğrulaması bypass ediliyor.';
 
   const [likes, setLikes] = useState(0);
   const [comments, setComments] = useState<ReviewItem[]>([]);

@@ -11,7 +11,11 @@ section.hero {
   align-items: stretch;
   gap: clamp(32px, 4vw, 64px);
   min-height: calc(100svh - 112px);
-  padding-left: max(32px, calc((100vw - 1392px) / 2));
+  /* Üst menü ve diğer bölümlerle aynı kenar: 1300px kap, 48px iç boşluk. */
+  width: 100%;
+  max-width: 1300px;
+  margin-inline: auto;
+  padding-inline: 48px;
 }
 
 .copy {
@@ -32,7 +36,7 @@ section.hero {
 .hero .title {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(44px, 5vw, 76px);
+  font-size: clamp(44px, 4.6vw, 68px);
   font-weight: 400;
   line-height: 1.06;
   letter-spacing: -2px;
@@ -86,13 +90,9 @@ section.hero {
 
 .image { object-fit: cover; object-position: center; }
 
-@media (min-width: 1800px) {
-  .layout { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); }
-}
-
 @media (max-width: 1023px) {
   section.hero { min-height: auto; padding-top: 24px; }
-  .layout { min-height: auto; gap: 32px; padding-left: 24px; }
+  .layout { min-height: auto; gap: 32px; padding-inline: 24px; }
   .copy { padding-block: 48px; }
   .hero .title { font-size: clamp(38px, 5vw, 52px); letter-spacing: -1px; }
   .visual { min-height: 560px; }
@@ -126,7 +126,6 @@ section.hero {
   min-width: 0;
   min-height: 640px;
   padding-block: 32px;
-  padding-right: max(32px, calc((100vw - 1392px) / 2));
 }
 
 .showcaseHead {
@@ -321,7 +320,7 @@ section.hero {
 }
 
 @media (max-width: 1023px) {
-  .showcase { min-height: 0; padding-block: 24px 48px; padding-right: 24px; }
+  .showcase { min-height: 0; padding-block: 24px 48px; }
   /* Dar sutunda 3'lu izgara kucuk kalir: buyuk kart tam genislik + 2x2, 6. urun gizlenir. */
   .mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));

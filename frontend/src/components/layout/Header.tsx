@@ -109,7 +109,8 @@ export function Header({
   const isTurkish = locale.startsWith('tr');
   const offerLabel = t('offer');
   const offerWords = offerLabel.trim().split(/\s+/);
-  const offerBreakAt = Math.max(1, Math.ceil(offerWords.length / 2));
+  // Kısa ad tek satırda kalır; yalnız düğmeye sığmayan uzun ad ikiye bölünür.
+  const offerBreakAt = offerLabel.trim().length <= 14 ? offerWords.length : Math.ceil(offerWords.length / 2);
   const offerLines = [offerWords.slice(0, offerBreakAt).join(' '), offerWords.slice(offerBreakAt).join(' ')].filter(Boolean).join('\n');
 
   useEffect(() => {

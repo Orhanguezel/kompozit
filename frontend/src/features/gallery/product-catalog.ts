@@ -139,3 +139,51 @@ export async function withCatalogCovers<T extends { source_type?: unknown }>(gal
       : gallery,
   );
 }
+
+export type ShowcaseTile = { key: string; title: string; category: string; src: string; alt: string; path: string };
+
+type ShowcaseGallery = {
+  source_type?: unknown;
+  title?: unknown;
+  slug?: unknown;
+  category?: unknown;
+  cover_image?: unknown;
+  cover_image_url?: unknown;
+  cover_image_url_resolved?: unknown;
+  cover_image_alt?: unknown;
+};
+
+const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+
+/**
+ * Ana sayfa vitrini. Urun katalogu galerisi tek kart degil, urun fotograflaridir: her urunden bir kare,
+ * once farkli kategoriler. Diger galeriler kapaklariyla yer alir. Gorseli olmayan kayit bos kare acmaz.
+ */
+export function pickShowcaseTiles(galleries: ShowcaseGallery[], catalog: ProductCatalog | null, max = 6): ShowcaseTile[] {
+  const tiles: ShowcaseTile[] = [];
+  for (const gallery of galleries) {
+    if (isProductCatalogGallery(gallery)) continue;
+    const src = text(gallery.cover_image_url) || text(gallery.cover_image_url_resolved) || text(gallery.cover_image);
+    const title = stripHtmlToText(text(gallery.title));
+    const slug = text(gallery.slug);
+    if (!src || !title) continue;
+    tiles.push({ key: `g:${slug || title}`, title, category: text(gallery.category), src, alt: text(gallery.cover_image_alt) || title, path: slug ? `/gallery/${slug}` : '/gallery' });
+  }
+
+  const seen = new Set<string>();
+  const queues = (catalog?.groups ?? []).map((group) => ({
+    name: group.name,
+    photos: group.photos.filter((photo) => !seen.has(photo.productSlug) && seen.add(photo.productSlug)),
+  }));
+  for (let row = 0; queues.some((queue) => row < queue.photos.length); row += 1) {
+    for (const queue of queues) {
+      const photo = queue.photos[row];
+      if (photo) tiles.push({ key: `p:${photo.productSlug}`, title: photo.productTitle, category: queue.name, src: photo.src, alt: photo.alt, path: `/products/${photo.productSlug}` });
+    }
+  }
+  return tiles.slice(0, max);
+}
+
+export async function buildShowcaseTiles(galleries: ShowcaseGallery[], locale: string): Promise<ShowcaseTile[]> {
+  return pickShowcaseTiles(galleries, galleries.some(isProductCatalogGallery) ? await fetchProductCatalog(locale) : null);
+}

@@ -29,32 +29,32 @@ const S = {
 const fallbackProducts: Record<LocaleKey, (FallbackItem & { specs: string[]; category: string; image_url: string; slug: string })[]> = {
   tr: [
     {
-      title: 'Kompozit Panel ve Muhafaza Cozumleri',
-      description: 'Kabin, kapak ve muhafaza uygulamalarinda hafiflik, yuzey kalitesi ve dayanim beklentisini birlikte karsilayan panel tabanli cozumler.',
+      title: 'Kompozit Panel ve Muhafaza Çözümleri',
+      description: 'Kabin, kapak ve muhafaza uygulamalarında hafiflik, yüzey kalitesi ve dayanım beklentisini birlikte karşılayan panel tabanlı çözümler.',
       specs: ['CTP / FRP', 'Hafif Yapı', 'B2B Seri Üretim'],
       category: 'Paneller',
       image_url: S.carbon,
       slug: 'kompozit-panel-muhafaza',
     },
     {
-      title: 'Ozel Kalip, Numune ve Prototip Parcalar',
-      description: 'Numune dogrulama, revizyon ve seri uretim oncesi proses testleri icin karbon fiber ve cam elyaf takviyeli prototip parcalar.',
+      title: 'Özel Kalıp, Numune ve Prototip Parçalar',
+      description: 'Numune doğrulama, revizyon ve seri üretim öncesi proses testleri için karbon fiber ve cam elyaf takviyeli prototip parçalar.',
       specs: ['Karbon Fiber', 'Özel Kalıp', 'Hızlı Prototip'],
       category: 'Prototip',
       image_url: S.carbonDetail,
       slug: 'ozel-kalip-prototip',
     },
     {
-      title: 'Endustriyel Tasiyici ve Koruyucu Bilesenler',
-      description: 'Makine, enerji ve altyapi ekipmanlarinda kullanilmak uzere ozel olculu kompozit tasiyici, koruyucu ve servis kolayligi sunan bilesenler.',
+      title: 'Endüstriyel Taşıyıcı ve Koruyucu Bileşenler',
+      description: 'Makine, enerji ve altyapı ekipmanlarında kullanılmak üzere özel ölçülü kompozit taşıyıcı, koruyucu ve servis kolaylığı sunan bileşenler.',
       specs: ['Yüksek Dayanım', 'Özel Ölçü', 'Kimyasal Direnç'],
       category: 'Endüstriyel',
       image_url: S.tank,
       slug: 'endustriyel-tasiyici-bilesenler',
     },
     {
-      title: 'CTP Profil ve Hat Bilesenleri',
-      description: 'Kimyasal dayanim, elektriksel yalitim ve dis ortam performansi gerektiren endustriyel hatlar icin CTP profil ve yardimci bilesen cozumleri.',
+      title: 'CTP Profil ve Hat Bileşenleri',
+      description: 'Kimyasal dayanım, elektriksel yalıtım ve dış ortam performansı gerektiren endüstriyel hatlar için CTP profil ve yardımcı bileşen çözümleri.',
       specs: ['Elektresel Yalıtım', 'FRP Profil', 'Korozyon Direnci'],
       category: 'Profil',
       image_url: S.lamination,
@@ -100,20 +100,20 @@ const fallbackProducts: Record<LocaleKey, (FallbackItem & { specs: string[]; cat
 const fallbackBlogPosts: Record<LocaleKey, FallbackItem[]> = {
   tr: [
     {
-      title: 'Karbon Fiber ve Cam Elyaf Arasinda Malzeme Secimi',
-      description: 'Maliyet, mukavemet, agirlik ve yuzey gereksinimine gore hangi kompozit yapinin daha uygun olduguna dair karar destekleyici karsilastirma.',
+      title: 'Karbon Fiber ve Cam Elyaf Arasında Malzeme Seçimi',
+      description: 'Maliyet, mukavemet, ağırlık ve yüzey gereksinimine göre hangi kompozit yapının daha uygun olduğuna dair karar destekleyici karşılaştırma.',
     },
     {
-      title: 'Prototipten Seri Uretime Geciste Kritik Kontrol Noktalari',
-      description: 'Kalip, numune dogrulama, tolerans ve proses tekrar edilebilirligi acisindan B2B projelerde dikkat edilmesi gereken temel kontrol basliklari.',
+      title: 'Prototipten Seri Üretime Geçişte Kritik Kontrol Noktaları',
+      description: 'Kalıp, numune doğrulama, tolerans ve proses tekrar edilebilirliği açısından B2B projelerde dikkat edilmesi gereken temel kontrol başlıkları.',
     },
     {
-      title: 'Kompozit Parcalarda Yuzey Kalitesi ve Termin Dengesi',
-      description: 'Yuzey beklentisi arttikca proses, maliyet ve termin planlamasinin nasil degistigine dair uygulama odakli notlar.',
+      title: 'Kompozit Parçalarda Yüzey Kalitesi ve Termin Dengesi',
+      description: 'Yüzey beklentisi arttıkça proses, maliyet ve termin planlamasının nasıl değiştiğine dair uygulama odaklı notlar.',
     },
     {
-      title: 'CTP ve Hibrit Yapilarda Uretim Rotasi Nasil Secilir?',
-      description: 'Parca geometrisi, adet, servis ortami ve kalite beklentisine gore uygun uretim rotasini belirlerken degerlendirilmesi gereken noktalar.',
+      title: 'CTP ve Hibrit Yapılarda Üretim Rotası Nasıl Seçilir?',
+      description: 'Parça geometrisi, adet, servis ortamı ve kalite beklentisine göre uygun üretim rotasını belirlerken değerlendirilmesi gereken noktalar.',
     },
   ],
   en: [
@@ -139,18 +139,18 @@ const fallbackBlogPosts: Record<LocaleKey, FallbackItem[]> = {
 const fallbackGalleries: Record<LocaleKey, FallbackGalleryItem[]> = {
   tr: [
     {
-      title: 'Panel ve Muhafaza Uygulamalari',
-      description: 'Yuzey kalitesi, hafiflik ve servis kolayligi gerektiren panel ve muhafaza cozumlerinden secilen uygulama ornekleri.',
+      title: 'Panel ve Muhafaza Uygulamaları',
+      description: 'Yüzey kalitesi, hafiflik ve servis kolaylığı gerektiren panel ve muhafaza çözümlerinden seçilen uygulama örnekleri.',
       imageSrc: S.carbon,
     },
     {
-      title: 'Prototip ve Numune Dogrulama',
-      description: 'Numune revizyonu, kalip kontrolu ve seri uretim oncesi dogrulama asamalarini yansitan proje goruntuleri.',
+      title: 'Prototip ve Numune Doğrulama',
+      description: 'Numune revizyonu, kalıp kontrolü ve seri üretim öncesi doğrulama aşamalarını yansıtan proje görüntüleri.',
       imageSrc: S.carbonDetail,
     },
     {
-      title: 'Hat ve Saha Bilesenleri',
-      description: 'Enerji, altyapi ve makina uygulamalarinda kullanilan kompozit tasiyici ve koruyucu bilesenlerden secilen kareler.',
+      title: 'Hat ve Saha Bileşenleri',
+      description: 'Enerji, altyapı ve makine uygulamalarında kullanılan kompozit taşıyıcı ve koruyucu bileşenlerden seçilen kareler.',
       imageSrc: S.tank,
     },
   ],
@@ -176,33 +176,33 @@ const fallbackGalleries: Record<LocaleKey, FallbackGalleryItem[]> = {
 const fallbackReferences: Record<LocaleKey, FallbackReferenceItem[]> = {
   tr: [
     {
-      title: 'Endustriyel Cozum Ortagi 01',
-      description: 'Kompozit muhafaza, panel ve saha bilesenlerinde tekrarli tedarik ve kalite akisi yonetilen kurumsal proje tipi.',
+      title: 'Endüstriyel Çözüm Ortağı 01',
+      description: 'Kompozit muhafaza, panel ve saha bileşenlerinde tekrarlı tedarik ve kalite akışı yönetilen kurumsal proje tipi.',
       websiteUrl: '/tr/contact',
     },
     {
-      title: 'Savunma Sanayii Tedarikcisi',
-      description: 'Hassas tolerans ve gizlilik standartlariyla yurutulen ozel malzeme projeleri.',
+      title: 'Savunma Sanayii Tedarikçisi',
+      description: 'Hassas tolerans ve gizlilik standartlarıyla yürütülen özel malzeme projeleri.',
       websiteUrl: '/tr/offer',
     },
     {
       title: 'Otomotiv Prototip Hattı',
-      description: 'Hizli prototipleme ve seri uretim oncesi dogrulama surecleri.',
+      description: 'Hızlı prototipleme ve seri üretim öncesi doğrulama süreçleri.',
       websiteUrl: '/tr/products',
     },
     {
-      title: 'Enerji Altyapi Grubu',
-      description: 'Dis ortam dayanimi yuksek kabin ve tasiyici sistem bilesenleri.',
+      title: 'Enerji Altyapı Grubu',
+      description: 'Dış ortam dayanımı yüksek kabin ve taşıyıcı sistem bileşenleri.',
       websiteUrl: '/tr/products',
     },
     {
-      title: 'Raylı Sistemler Bilesenleri',
-      description: 'Yangin dayanimi ve hafiflik kriterlerine uygun ic mekan parcalari.',
+      title: 'Raylı Sistemler Bileşenleri',
+      description: 'Yangın dayanımı ve hafiflik kriterlerine uygun iç mekan parçaları.',
       websiteUrl: '/tr/contact',
     },
     {
-      title: 'Denizcilik ve Yat Ekipmanlari',
-      description: 'Korozyon direnci ve estetik yuzey beklentili ozel tasarimlar.',
+      title: 'Denizcilik ve Yat Ekipmanları',
+      description: 'Korozyon direnci ve estetik yüzey beklentili özel tasarımlar.',
       websiteUrl: '/tr/gallery',
     }
   ],

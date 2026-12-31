@@ -49,7 +49,7 @@ export async function generateMetadata({
     fallback: {
       title: locale.startsWith('en')
         ? `${t('title')} - Composite Production and Project Visuals`
-        : `${t('title')} - Kompozit Uretim ve Proje Gorselleri`,
+        : `${t('title')} - Kompozit Üretim ve Proje Görselleri`,
       description: seoT('galleryDescription'),
     },
   });
@@ -117,7 +117,7 @@ export default async function GalleryPage({
                 <p className="mx-auto mt-6 max-w-md text-sm font-light text-[var(--color-text-secondary)]">
                   {locale === 'en'
                     ? 'Sample project visuals are being processed. Check back for high-definition production stages.'
-                    : 'Proje gorselleri uretim hattindan aktariliyor. Yuksek cozunurluklu uretim asamalarimiz yakinda burada olacak.'}
+                    : 'Proje görselleri üretim hattından aktarılıyor. Yüksek çözünürlüklü üretim aşamalarımız yakında burada olacak.'}
                 </p>
               </div>
             )}

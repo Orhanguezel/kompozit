@@ -1,78 +1,61 @@
 import 'server-only';
+import Link from 'next/link';
 import Image from '@/components/ui/MeasuredImage';
 import { getTranslations } from 'next-intl/server';
 import { Reveal } from '@/components/motion/Reveal';
+import type { ShowcaseTile } from '@/features/gallery/product-catalog';
 import { resolvePublicAssetUrl } from '@/lib/utils';
+import { localizedPath } from '@/seo';
 
-function galleryItemImageSrc(item: Record<string, unknown>): string {
-  const raw =
-    (typeof item.cover_image_url === 'string' && item.cover_image_url) ||
-    (typeof item.cover_image_url_resolved === 'string' && item.cover_image_url_resolved) ||
-    (typeof item.cover_image === 'string' && item.cover_image) ||
-    (typeof item.image_url === 'string' && item.image_url) ||
-    (typeof item.imageSrc === 'string' && item.imageSrc) ||
-    '';
-  const resolved = resolvePublicAssetUrl(raw);
-  return (resolved ?? raw) || '/media/gallery-placeholder.svg';
+/** Izgara kare sayısına göre kurulur; kaydı olmayan boş hücre çizilmez. */
+const GRID_BY_COUNT: Record<number, string> = {
+  1: '',
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+  5: 'sm:grid-cols-2 lg:grid-cols-3',
+  6: 'sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2',
+};
+
+function tileClass(index: number, count: number): string {
+  if (count === 6) return index === 0 || index === 3 ? 'h-[320px] lg:row-span-2 lg:h-[802px]' : 'h-[320px] lg:h-[400px]';
+  if (count === 5) return index === 0 ? 'h-[320px] sm:col-span-2 lg:h-[400px]' : 'h-[320px] lg:h-[400px]';
+  return 'h-[320px] lg:h-[480px]';
 }
 
-function galleryItemCategory(item: Record<string, unknown>): string {
-  if (typeof item.category === 'string' && item.category.trim()) return item.category;
-  if (typeof item.module_key === 'string' && item.module_key.trim()) return item.module_key;
-  return 'Portfolio';
-}
-
-export async function GalleryShowcase({ locale, items = [] }: { locale: string; items?: any[] }) {
+export async function GalleryShowcase({ locale, tiles }: { locale: string; tiles: ShowcaseTile[] }) {
+  if (tiles.length === 0) return null;
   const t = await getTranslations({ locale, namespace: 'home.gallery' });
-
-  // Use provided items or fallback if empty
-  const galleryItems = items.length > 0 ? items.slice(0, 6) : [];
 
   return (
     <section className="section-py bg-[var(--color-bg)] text-[var(--color-text-primary)]" id="gallery">
-      <div className="mx-auto max-w-[1300px] px-6 lg:px-12 text-center mb-16">
+      <div className="mx-auto mb-16 max-w-[1300px] px-6 text-center lg:px-12">
         <Reveal>
           <span className="section-label-cc">{t('sectionLabel')}</span>
           <h2 className="section-title-cc">{t('title')}</h2>
         </Reveal>
       </div>
 
-      <div className="industrial-grid-cc lg:grid-cols-4 lg:grid-rows-2">
-        {galleryItems.map((item, index) => {
-          const row = item as Record<string, unknown>;
-          const isLarge = index === 0 || index === 3;
-          const title = typeof row.title === 'string' ? row.title : '';
-          return (
-            <Reveal
-              key={(row.id as string | number) || index}
-              delay={index * 100}
-              className={`grid-item-cc group relative overflow-hidden ${isLarge ? 'lg:row-span-2 h-[400px] lg:h-[800px]' : 'h-[400px]'}`}
-            >
+      <div className={`industrial-grid-cc ${GRID_BY_COUNT[tiles.length] ?? ''}`}>
+        {tiles.map((tile, index) => (
+          <Reveal key={tile.key} delay={index * 100} className={`grid-item-cc overflow-hidden ${tileClass(index, tiles.length)}`}>
+            <Link href={localizedPath(locale, tile.path)} className="group relative block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-gold)]">
               <Image
-                src={galleryItemImageSrc(row)}
-                alt={title}
+                src={resolvePublicAssetUrl(tile.src) ?? tile.src}
+                alt={tile.alt}
                 fill
-                unoptimized
-                className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
-
-              {/* Overlay Caption */}
-              <div className="absolute inset-0 z-10 flex items-center bg-black/38 p-6 transition-colors duration-500 group-hover:bg-black/48 sm:p-8 lg:p-10">
-                <div className="max-w-[92%] border-l-2 border-[var(--color-gold)] bg-[color-mix(in_srgb,var(--color-media-overlay)_92%,transparent)] px-5 py-4 shadow-[0_22px_70px_rgba(0,0,0,0.62)] ring-1 ring-white/10 backdrop-blur-md sm:px-6 sm:py-5">
-                 <span className="font-display text-[0.68rem] uppercase tracking-[3px] text-[var(--color-gold)] drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-                   {galleryItemCategory(row)}
-                 </span>
-                 <h3 className="mt-2 font-display text-[1.25rem] font-normal uppercase leading-tight tracking-[2.5px] text-[var(--color-on-media)] drop-shadow-[0_2px_14px_rgba(0,0,0,1)] sm:text-[1.45rem]">
-                   {title}
-                 </h3>
-                </div>
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-6 pb-6 pt-20">
+                {tile.category ? (
+                  <span className="font-display text-[0.68rem] uppercase tracking-[2px] text-[var(--color-gold)]">{tile.category}</span>
+                ) : null}
+                <h3 className="mt-1 font-display text-[1.2rem] font-normal uppercase leading-tight tracking-[1px] text-white">{tile.title}</h3>
               </div>
-
-              {/* Decorative Weave Pattern */}
-              <div className="absolute inset-0 z-0 bg-[url('/media/weave-pattern.svg')] opacity-0 transition-opacity duration-500 group-hover:opacity-10" />
-            </Reveal>
-          );
-        })}
+            </Link>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

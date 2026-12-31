@@ -22,7 +22,7 @@ import { HomeTestimonial } from '@/components/sections/HomeTestimonial';
 import { HomeContact } from '@/components/sections/HomeContact';
 import { AdvantagesGrid } from '@/components/sections/AdvantagesGrid';
 import { GalleryShowcase } from '@/components/sections/GalleryShowcase';
-import { withCatalogCovers } from '@/features/gallery/product-catalog';
+import { buildShowcaseTiles } from '@/features/gallery/product-catalog';
 import { DarkCtaPanel } from '@/components/patterns/DarkCtaPanel';
 import { ListingCard } from '@/components/patterns/ListingCard';
 import { SectionHeader } from '@/components/patterns/SectionHeader';
@@ -118,7 +118,7 @@ export async function generateMetadata({
     fallback: {
       title: locale.startsWith('en')
         ? 'Carbon Fiber, FRP and Fiberglass Composite Manufacturing'
-        : 'Karbon Fiber, CTP ve Cam Elyaf Kompozit Uretimi',
+        : 'Karbon Fiber, CTP ve Cam Elyaf Kompozit Üretimi',
       description: t('homeDescription'),
     },
     ogImage,
@@ -160,9 +160,7 @@ export default async function HomePage({
     viewAll: t('home.hero.showcaseViewAll', { count: showcaseSource.length }),
     categories: t('home.hero.showcaseCategories'),
   };
-  const visibleGalleries = galleries.length > 0
-    ? await withCatalogCovers(galleries.slice(0, 6), locale)
-    : getFallbackGalleries(locale);
+  const galleryTiles = await buildShowcaseTiles(galleries.length > 0 ? galleries : getFallbackGalleries(locale), locale);
   const aboutVisualRaw = aboutApi?.imageUrl || ABOUT_VISUAL_DEFAULT_SRC;
   const aboutVisualSrc = resolvePublicAssetUrl(aboutVisualRaw) ?? aboutVisualRaw ?? GALLERY_PLACEHOLDER_SRC;
 
@@ -256,7 +254,7 @@ export default async function HomePage({
                   <Reveal>
                     <span className="section-label-cc">{aboutApi?.label || t('home.whyUs.sectionLabel')}</span>
                     <h2
-                      className="section-title-cc"
+                      className="section-title-cc lg:text-[clamp(2.25rem,3.6vw,3.25rem)]!"
                       dangerouslySetInnerHTML={{ __html: aboutApi?.title || t('home.whyUs.title') }}
                     />
                     <h3 className="font-serif text-[1.4rem] font-normal italic leading-snug text-[var(--gold)] lg:text-[1.8rem] opacity-90">
@@ -309,7 +307,7 @@ export default async function HomePage({
                         <div className="animate-scan absolute left-0 top-0 z-20 h-px w-full bg-gradient-to-r from-transparent via-[var(--gold)]/50 to-transparent" />
                         <Image
                           src={aboutVisualSrc}
-                          alt="Kompozit üretim görseli"
+                          alt={locale.startsWith('en') ? 'Composite production' : 'Kompozit üretim görseli'}
                           fill
                           sizes="(max-width: 1024px) 100vw, 500px"
                           className="object-cover"
@@ -383,7 +381,7 @@ export default async function HomePage({
       case 'advantages':
         return <AdvantagesGrid key="advantages" locale={locale} />;
       case 'gallery':
-        return <GalleryShowcase key="gallery" locale={locale} items={visibleGalleries} />;
+        return <GalleryShowcase key="gallery" locale={locale} tiles={galleryTiles} />;
       case 'cta':
         return (
           <section key="cta" className="section-py relative overflow-hidden bg-(--graphite)">

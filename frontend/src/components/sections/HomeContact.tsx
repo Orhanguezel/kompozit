@@ -194,7 +194,7 @@ export function HomeContact({ labels, contactInfo }: HomeContactProps) {
                         name="name"
                         required
                         className="w-full rounded-none border-0 border-b-2 border-[color-mix(in_srgb,var(--color-gold)_34%,var(--color-text-muted))] bg-transparent px-0 py-4 text-sm font-light text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] hover:border-[color-mix(in_srgb,var(--color-gold)_55%,var(--color-text-muted))] focus:border-[var(--color-gold)]"
-                        placeholder="John Doe"
+                        placeholder={locale === 'en' ? 'John Doe' : 'Adınız Soyadınız'}
                       />
                     </div>
                     <div className="space-y-2">
@@ -206,7 +206,7 @@ export function HomeContact({ labels, contactInfo }: HomeContactProps) {
                         name="email"
                         required
                         className="w-full rounded-none border-0 border-b-2 border-[color-mix(in_srgb,var(--color-gold)_34%,var(--color-text-muted))] bg-transparent px-0 py-4 text-sm font-light text-[var(--color-text-primary)] outline-none transition-all placeholder:text-[var(--color-text-muted)] hover:border-[color-mix(in_srgb,var(--color-gold)_55%,var(--color-text-muted))] focus:border-[var(--color-gold)]"
-                        placeholder="john@company.com"
+                        placeholder={locale === 'en' ? 'john@company.com' : 'ad@firma.com'}
                       />
                     </div>
                   </div>
