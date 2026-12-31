@@ -132,12 +132,12 @@ VALUES
     'tr',
     'Karbon Fiber Panel Prototipi',
     'karbon-fiber-panel-prototipi',
-    'Karbon fiber takviyeli panel prototipi; hafiflik, rijitlik ve seri uretim oncesi dogrulama ihtiyaclari icin ornek bir kompozit urun kaydidir.',
+    'Karbon fiber takviyeli panel prototipi; hafiflik, rijitlik ve seri üretim öncesi doğrulama ihtiyaçları için örnek bir kompozit ürün kaydıdır.',
     'Karbon fiber panel prototipi',
-    JSON_ARRAY('karbon fiber', 'panel', 'kompozit prototip', 'hafif yapi'),
-    JSON_OBJECT('malzeme', 'Karbon fiber takviyeli kompozit', 'proses', 'Prototype tooling', 'uygulama', 'Endustriyel panel ve kapak gruplari'),
+    JSON_ARRAY('karbon fiber', 'panel', 'kompozit prototip', 'hafif yapı'),
+    JSON_OBJECT('malzeme', 'Karbon fiber takviyeli kompozit', 'proses', 'Prototype tooling', 'uygulama', 'Endüstriyel panel ve kapak grupları'),
     'Karbon Fiber Panel Prototipi | MOE Kompozit',
-    'Karbon fiber panel prototipi, hafif ve rijit kompozit parca gelistirme surecleri icin ornek MOE Kompozit urun kaydi.'
+    'Karbon fiber panel prototipi, hafif ve rijit kompozit parça geliştirme süreçleri için örnek MOE Kompozit ürün kaydı.'
   ),
   (
     'kd010001-7001-4001-9001-dddddddd0001',
@@ -154,14 +154,14 @@ VALUES
   (
     'kd010002-7002-4002-9002-dddddddd0002',
     'tr',
-    'CTP Koruyucu Govde Paneli',
+    'CTP Koruyucu Gövde Paneli',
     'ctp-koruyucu-govde-paneli',
-    '<h2>CTP Koruyucu Govde Paneli</h2><p>Cam takviyeli polyester tabanli koruyucu govde paneli; saha dayanimı, kimyasal direnç, darbe toleransi ve tekrarli uretim ihtiyaci olan endustriyel govde uygulamalari icin tasarlanir.</p><h3>Uretim Kapsami</h3><ul><li>Makine govdesi, muhafaza, kapak ve koruyucu panel imalati</li><li>Proje ihtiyacina gore kalip, laminasyon, trim ve montaj hazirligi</li><li>Dis ortam sartlarina uygun jelcoat, boya ve yuzey secenekleri</li></ul><h3>Kullanim Alanlari</h3><p>Belediye ekipmanlari, saha dolaplari, makine korumalari, servis kapaklari ve kimyasal/iklimsel dayanim beklenen teknik parcalar icin uygundur.</p>',
-    'CTP koruyucu govde paneli',
-    JSON_ARRAY('ctp', 'koruyucu panel', 'cam takviyeli polyester', 'endustriyel govde'),
-    JSON_OBJECT('malzeme', 'Cam takviyeli polyester', 'proses', 'Closed mold laminate', 'uygulama', 'Makine govdeleri ve koruyucu muhafazalar'),
-    'CTP Koruyucu Govde Paneli | MOE Kompozit',
-    'CTP koruyucu govde paneli icin ornek kompozit urun kaydi. Endustriyel panel ve muhafaza uygulamalarina uygun yapi.'
+    '<h2>CTP Koruyucu Gövde Paneli</h2><p>Cam takviyeli polyester tabanlı koruyucu gövde paneli; saha dayanımı, kimyasal direnç, darbe toleransı ve tekrarlı üretim ihtiyacı olan endüstriyel gövde uygulamaları için tasarlanır.</p><h3>Üretim Kapsamı</h3><ul><li>Makine gövdesi, muhafaza, kapak ve koruyucu panel imalatı</li><li>Proje ihtiyacına göre kalıp, laminasyon, trim ve montaj hazırlığı</li><li>Dış ortam şartlarına uygun jelcoat, boya ve yüzey seçenekleri</li></ul><h3>Kullanım Alanları</h3><p>Belediye ekipmanları, saha dolapları, makine korumaları, servis kapakları ve kimyasal/iklimsel dayanım beklenen teknik parçalar için uygundur.</p>',
+    'CTP koruyucu gövde paneli',
+    JSON_ARRAY('ctp', 'koruyucu panel', 'cam takviyeli polyester', 'endüstriyel gövde'),
+    JSON_OBJECT('malzeme', 'Cam takviyeli polyester', 'proses', 'Closed mold laminate', 'uygulama', 'Makine gövdeleri ve koruyucu muhafazalar'),
+    'CTP Koruyucu Gövde Paneli | MOE Kompozit',
+    'CTP koruyucu gövde paneli için örnek kompozit ürün kaydı. Endüstriyel panel ve muhafaza uygulamalarına uygun yapı.'
   ),
   (
     'kd010002-7002-4002-9002-dddddddd0002',
@@ -178,14 +178,14 @@ VALUES
   (
     'kd010003-7003-4003-9003-dddddddd0003',
     'tr',
-    'Cam Elyaf Servis Kapagi',
+    'Cam Elyaf Servis Kapağı',
     'cam-elyaf-servis-kapagi',
-    'Cam elyaf esasli servis kapagi; dis ortam dayanimı ve kolay montaj gerektiren saha ekipmanlari icin ornek bir galeri ve urun destek kaydidir.',
-    'Cam elyaf servis kapagi',
-    JSON_ARRAY('cam elyaf', 'servis kapagi', 'fiberglass', 'dis ortam ekipmani'),
-    JSON_OBJECT('malzeme', 'Cam elyaf kompozit', 'proses', 'Hand lay-up / trim', 'uygulama', 'Dis ortam servis kapaklari ve saha kutulari'),
-    'Cam Elyaf Servis Kapagi | MOE Kompozit',
-    'Cam elyaf servis kapagi icin ornek kompozit urun kaydi. Dis ortam ve saha ekipmanlari icin hafif cozum.'
+    'Cam elyaf esaslı servis kapağı; dış ortam dayanımı ve kolay montaj gerektiren saha ekipmanları için örnek bir galeri ve ürün destek kaydıdır.',
+    'Cam elyaf servis kapağı',
+    JSON_ARRAY('cam elyaf', 'servis kapağı', 'fiberglass', 'dış ortam ekipmanı'),
+    JSON_OBJECT('malzeme', 'Cam elyaf kompozit', 'proses', 'Hand lay-up / trim', 'uygulama', 'Dış ortam servis kapakları ve saha kutuları'),
+    'Cam Elyaf Servis Kapağı | MOE Kompozit',
+    'Cam elyaf servis kapağı için örnek kompozit ürün kaydı. Dış ortam ve saha ekipmanları için hafif çözüm.'
   ),
   (
     'kd010003-7003-4003-9003-dddddddd0003',

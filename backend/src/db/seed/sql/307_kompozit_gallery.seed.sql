@@ -92,11 +92,11 @@ VALUES
   (
     '97010002-8002-4002-9002-eeeeeeee0002',
     'tr',
-    'CTP Govde Paneli Uretim Galerisi',
+    'CTP Gövde Paneli Üretim Galerisi',
     'ctp-govde-paneli-uretim-galerisi',
-    'CTP govde panelinde kalip, laminasyon ve son trim surecini gosteren ornek galeri.',
-    'CTP Govde Paneli Uretim Galerisi | MOE Kompozit',
-    'CTP govde paneli uretim galerisi. Kalip hazirlama, laminasyon ve trim asamalarini one cikarir.'
+    'CTP gövde panelinde kalıp, laminasyon ve son trim sürecini gösteren örnek galeri.',
+    'CTP Gövde Paneli Üretim Galerisi | MOE Kompozit',
+    'CTP gövde paneli üretim galerisi. Kalıp hazırlama, laminasyon ve trim aşamalarını öne çıkarır.'
   ),
   (
     '97010002-8002-4002-9002-eeeeeeee0002',
@@ -202,9 +202,9 @@ VALUES
   (
     '97020003-8103-4003-9003-eeeeeeee0103',
     'tr',
-    'CTP govde paneli laminasyon asamasi',
+    'CTP gövde paneli laminasyon aşaması',
     'Laminasyon adimi',
-    'CTP govde panelinde katmanlama ve recine dagilim kontrolu.'
+    'CTP gövde panelinde katmanlama ve reçine dağılım kontrolü.'
   ),
   (
     '97020003-8103-4003-9003-eeeeeeee0103',
@@ -216,9 +216,9 @@ VALUES
   (
     '97020004-8104-4004-9004-eeeeeeee0104',
     'tr',
-    'CTP govde paneli son trim',
+    'CTP gövde paneli son trim',
     'Son trim ve teslim hazirligi',
-    'CTP govde panelinin son trim ve teslimat oncesi gorsel kontrol kaydi.'
+    'CTP gövde panelinin son trim ve teslimat öncesi görsel kontrol kaydı.'
   ),
   (
     '97020004-8104-4004-9004-eeeeeeee0104',
