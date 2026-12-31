@@ -5,7 +5,8 @@ function makeQueryClient() {
     defaultOptions: {
       queries: {
         staleTime: 60 * 1000,
-        gcTime: 5 * 60 * 1000,
+        // Sunucuda süre konmaz: bekleyen zamanlayıcı, isteğin bütün verisini süre dolana kadar bellekte tutar.
+        gcTime: typeof window === 'undefined' ? Infinity : 5 * 60 * 1000,
         retry: 1,
         refetchOnWindowFocus: false,
       },
