@@ -17,7 +17,8 @@ import {
 import { getTranslations } from 'next-intl/server';
 import { siteUrlBase, asStr, asObj, localeAlternates, localizedUrl } from '@/seo';
 import { resolvePublicAssetUrl } from '@/lib/utils';
-import { resolveBrandIcon, resolveBrandLogo } from '@/lib/brand-assets';
+import { resolveBrandLogo } from '@/lib/brand-assets';
+import { fetchBrandIcons } from '@/lib/brand-icons';
 import { ensureFooterSections, ensureMenuItems } from '@/lib/navigation-fallback';
 import { buildFooterSocialNavFromSetting } from '@/lib/footer-social';
 import { fetchParsedContactInfo } from '@/lib/contact-info';
@@ -68,12 +69,13 @@ export async function generateMetadata({
   const { locale } = await params;
   const siteUrl = siteUrlBase();
 
-  const [seo, siteMetaDefault, siteLogo, legacyLogo, siteOgDefaultImage] = await Promise.all([
+  const [seo, siteMetaDefault, siteLogo, legacyLogo, siteOgDefaultImage, brandIcons] = await Promise.all([
     fetchSetting('seo', locale),
     fetchSetting('site_meta_default', locale),
     fetchSetting('site_logo', locale),
     fetchSetting('logo', locale),
     fetchSetting('site_og_default_image', locale),
+    fetchBrandIcons(locale),
   ]);
 
   const t = await getTranslations({ locale, namespace: 'seo' });
@@ -97,12 +99,6 @@ export async function generateMetadata({
     t('defaultDescription'),
   );
   const titleTemplate = pickFirstString(val.title_template) || `%s | ${siteName}`;
-  const faviconUrl = resolveBrandIcon(
-    pickFirstString(logoValue.favicon_url, logoValue.favicon, logoValue.icon_url), 'favicon',
-  );
-  const appleTouchIconUrl = resolveBrandIcon(
-    pickFirstString(logoValue.apple_touch_icon_url, logoValue.apple_touch_icon), 'apple',
-  );
   const ogImageRaw = pickFirstString(ogImages[0], val.og_image, ogValue.url, ogValue.image_url);
   const ogImage = ogImageRaw
     ? (resolvePublicAssetUrl(ogImageRaw) ?? ogImageRaw)
@@ -121,8 +117,8 @@ export async function generateMetadata({
     },
     manifest: '/manifest.webmanifest',
     icons: {
-      icon: [{ url: resolvePublicAssetUrl(faviconUrl) || faviconUrl }],
-      apple: [{ url: resolvePublicAssetUrl(appleTouchIconUrl) || appleTouchIconUrl, sizes: '180x180' }],
+      icon: [{ url: resolvePublicAssetUrl(brandIcons.favicon) || brandIcons.favicon }],
+      apple: [{ url: resolvePublicAssetUrl(brandIcons.apple) || brandIcons.apple, sizes: '180x180' }],
     },
     openGraph: {
       type: pickFirstString(openGraphValue.type, val.og_type, 'website') as 'website',
