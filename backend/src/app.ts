@@ -1,3 +1,4 @@
+import { registerRateLimit, TRUST_PROXY } from '@ensotek/shared-backend/plugins/rateLimit';
 import { registerTanitioContent } from '@ensotek/shared-backend/integrations/tanitio';
 import { registerTanitioOffers } from './modules/integrations/tanitio-offers';
 import { pool as contentPool } from './db/client';
@@ -35,6 +36,7 @@ export async function createApp() {
 
   const app = buildFastify({
     logger: env.NODE_ENV !== 'production',
+    trustProxy: TRUST_PROXY,
   }) as FastifyInstance;
 
   app.setSerializerCompiler(serializerCompiler);
@@ -56,6 +58,8 @@ export async function createApp() {
     ],
     exposedHeaders: ['x-total-count', 'content-range', 'range'],
   });
+
+  await registerRateLimit(app);
 
   await app.register(fastifySwagger, {
     openapi: {
