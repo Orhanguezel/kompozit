@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 
 import { notFound } from 'next/navigation';
 import { hasLocale } from '@/i18n/locales';
+import { siteVerification } from '@/seo/verification';
 import { getLocaleSettings } from '@/i18n/locale-settings';
 import {
   fetchActiveProductCategoryPreviews,
@@ -139,6 +140,7 @@ export async function generateMetadata({
       ...(ogImage ? { images: [ogImage] } : {}),
     },
     robots: { index: robotsIndex, follow: robotsFollow, 'max-image-preview': 'large' },
+    verification: siteVerification(val.site_verification),
   };
 }
 

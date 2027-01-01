@@ -1,3 +1,4 @@
+import { siteVerification } from '../src/seo/verification';
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { defaultLocalePath } from '../src/i18n/default-locale-path';
@@ -50,4 +51,13 @@ test('titles that already fit keep their published wording', () => {
 test('the product template has one main heading', () => {
   const source = readFileSync(new URL('../src/app/[locale]/products/[slug]/page.tsx', import.meta.url), 'utf8');
   expect(source.match(/<h1[\s>]/g)).toHaveLength(1);
+});
+
+test('ownership codes come from the setting and malformed values are dropped', () => {
+  expect(siteVerification(undefined)).toBeUndefined();
+  expect(siteVerification({ bing: '"><script>', yandex: 12 })).toBeUndefined();
+  expect(siteVerification({ bing: 'ABCDEF0123456789', yandex: 'abcdef0123456789' })).toEqual({
+    yandex: 'abcdef0123456789',
+    other: { 'msvalidate.01': 'ABCDEF0123456789' },
+  });
 });
