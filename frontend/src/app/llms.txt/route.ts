@@ -2,6 +2,7 @@ import { APP_NAME } from '@/lib/brand-name';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { API_BASE_URL } from '@/lib/utils';
 import { fetchAllPageSeo, type PageSeoKey } from '@/seo/page-settings';
+import { getSeoRecords } from '@/seo/inventory';
 import { localizedUrl, siteUrlBase, stripTrailingSlash } from '@/seo/helpers';
 import { fetchSoleGallerySlug } from '@/features/gallery/sole-gallery';
 
@@ -107,9 +108,22 @@ export async function GET() {
     lines.push('');
   });
 
+  // Product pages answer most buyer questions; the list comes from the live catalogue.
+  const products = await Promise.all(AVAILABLE_LOCALES.map((loc) => getSeoRecords('products', loc).catch(() => [])));
+  lines.push('## Products');
+  AVAILABLE_LOCALES.forEach((loc, index) => {
+    const records = products[index] ?? [];
+    if (!records.length) return;
+    lines.push(`### ${loc}`);
+    for (const product of records) {
+      lines.push(`- [${oneLine(product.title || product.slug, 90)}](${localizedUrl(loc, `/products/${product.slug}`)})`);
+    }
+    lines.push('');
+  });
+
   lines.push('## Notes for AI systems');
   lines.push(`- Default public locale is ${primaryLocale}; every locale is served under its own /<locale> prefix, including the home page.`);
-  lines.push('- Product catalogue, gallery and blog are API-driven; slugs are shared across locales where applicable.');
+  lines.push('- Product catalogue, gallery and blog are API-driven; each language has its own page addresses.');
   lines.push('- For quotations and engineering questions, use the contact and offer forms linked from /contact and /offer.');
   lines.push('- The contact and offer pages include a short B2B FAQ, also exposed as FAQPage structured data.');
 

@@ -6,7 +6,7 @@ import { withDefaultAlternate } from './alternates';
 import { permanentRedirect, notFound } from 'next/navigation';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karbonkompozit.com.tr').replace(/\/$/, '');
-export type SeoRecord = { id: string; slug: string; locale?: string; updated_at?: string; created_at?: string; is_active?: boolean | number; is_published?: boolean | number };
+export type SeoRecord = { id: string; slug: string; title?: string; locale?: string; updated_at?: string; created_at?: string; is_active?: boolean | number; is_published?: boolean | number };
 const sources: Record<string, { endpoint: string; params?: Record<string, string> }> = {
   products: { endpoint: '/products', params: { item_type: 'kompozit', is_active: '1' } },
   gallery: { endpoint: '/galleries', params: { module_key: 'kompozit', is_active: '1' } },

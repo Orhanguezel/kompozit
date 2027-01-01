@@ -6,6 +6,8 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 
+import { notFound } from 'next/navigation';
+import { hasLocale } from '@/i18n/locales';
 import { getLocaleSettings } from '@/i18n/locale-settings';
 import {
   fetchActiveProductCategoryPreviews,
@@ -67,6 +69,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
   const siteUrl = siteUrlBase();
 
   const [seo, siteMetaDefault, siteLogo, legacyLogo, siteOgDefaultImage, brandIcons] = await Promise.all([
@@ -147,6 +150,8 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  // Dotted addresses (/old-file.txt) skip the proxy and arrive here as a locale; they must not render the home page.
+  if (!hasLocale(locale)) notFound();
   setRequestLocale(locale);
   const { activeLocales } = await getLocaleSettings();
   const messages = await getMessages({ locale });

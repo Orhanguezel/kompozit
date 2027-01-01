@@ -1,13 +1,16 @@
 /** Starts the standalone build and checks redirects, Link header, hreflang and the main heading. */
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = 3137;
 const base = `http://127.0.0.1:${port}`;
-const origin = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karbonkompozit.com.tr').replace(/\/$/, '');
-const api = process.env.NEXT_PUBLIC_API_URL || `${origin}/api`;
+// The address compiled into the build, not the shell's: a worker may carry a local value.
+const sitemapFile = path.join(root, '.next/server/app/sitemap.xml.body');
+const origin = new URL(/<loc>([^<]+)<\/loc>/.exec(readFileSync(sitemapFile, 'utf8'))[1]).origin;
+const api = `${origin}/api`;
 const server = spawn('node', ['server.js'], {
   cwd: path.join(root, '.next/standalone/kompozit/frontend'),
   env: { ...process.env, PORT: String(port), HOSTNAME: '127.0.0.1', BACKEND_INTERNAL_URL: api.replace(/\/api$/, '') },
@@ -38,6 +41,9 @@ try {
   }
   check('root stays temporary', (await get('/')).status === 307);
   check('unknown page is 404', (await get('/tr/olmayan-sayfa')).status === 404);
+  check('unknown root file is 404', (await get('/olmayan-dosya.txt')).status === 404);
+  const llms = await (await get('/llms.txt')).text();
+  check('llms.txt lists product pages', Object.values(samples).every(url => llms.includes(`(${origin}${url})`)));
   for (const [locale, url] of Object.entries(samples)) {
     const response = await get(url);
     const html = await response.text();
@@ -45,7 +51,7 @@ try {
     check(`${url} opens`, response.status === 200, String(response.status));
     check(`${url} sends no guessed hreflang header`, !/hreflang/i.test(response.headers.get('link') || ''));
     check(`${url} has one h1`, (html.match(/<h1[\s>]/g) || []).length === 1);
-    check(`${url} canonical`, html.includes(`<link rel="canonical" href="${origin}${url}"`));
+    check(`${url} canonical`, html.includes(`<link rel="canonical" href="${origin}${url}"`), (html.match(/<link rel="canonical"[^>]*>/) || ['missing'])[0]);
     check(`${url} alternates`, alternates.tr === origin + samples.tr && alternates.en === origin + samples.en && alternates['x-default'] === origin + samples.tr, JSON.stringify(alternates));
     check(`${url} lang`, html.includes(`<html lang="${locale}"`));
   }
