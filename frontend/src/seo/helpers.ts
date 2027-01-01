@@ -11,6 +11,7 @@ const DEFAULT_AUTHOR_NAME = APP_NAME;
 const DEFAULT_PUBLISHER_NAME = APP_NAME;
 const TITLE_SEPARATOR = ' - ';
 const TITLE_PIXEL_LIMIT = 560;
+const TITLE_LENGTH_LIMIT = 64;
 
 export function stripTrailingSlash(s: string): string {
   return s.endsWith('/') ? s.slice(0, -1) : s;
@@ -109,11 +110,27 @@ function clipTitleByPixelWidth(input: string, maxPixels = TITLE_PIXEL_LIMIT): st
   return `${output}...`;
 }
 
+function fitsTitle(input: string): boolean {
+  return input.length <= TITLE_LENGTH_LIMIT && estimateTitlePixelWidth(input) <= TITLE_PIXEL_LIMIT;
+}
+
 export function buildSeoTitle(title: string, suffix = DEFAULT_TITLE_SUFFIX): string {
   const clean = sanitizeSeoTitle(title);
   if (!clean) return suffix;
-  const withSuffix = clean.includes(suffix) ? clean : `${clean}${TITLE_SEPARATOR}${suffix}`;
-  return clipTitleByPixelWidth(clipText(withSuffix, 64));
+  const parts = title.split('|').map(sanitizeSeoTitle).filter(Boolean);
+  const brandWord = suffix.split(' ')[0]!.toLowerCase();
+  const last = parts.at(-1)!;
+  const hasBrand = parts.length > 1 && last.toLowerCase().split(' ')[0] === brandWord;
+  const subject = hasBrand ? parts.slice(0, -1) : parts;
+  const full = subject.join(TITLE_SEPARATOR);
+  const candidates = [
+    clean.includes(suffix) ? clean : `${hasBrand ? full : clean}${TITLE_SEPARATOR}${suffix}`,
+    full,
+    `${subject[0]}${TITLE_SEPARATOR}${suffix}`,
+    subject[0]!,
+  ];
+  // Whole parts are dropped before any word is cut; the brand goes before the subject.
+  return candidates.find(fitsTitle) ?? clipTitleByPixelWidth(clipText(subject[0]!, TITLE_LENGTH_LIMIT));
 }
 
 export function buildSeoDescription(...parts: Array<string | null | undefined>): string {

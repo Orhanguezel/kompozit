@@ -21,6 +21,8 @@
     "audit:media": "node scripts/audit-media-seo.mjs",
     "audit:crawl": "node scripts/crawl-seo-report.mjs",
     "audit:lighthouse": "npx @lhci/cli autorun --config=./lighthouserc.js",
+    "test:unit": "bun test tests",
+    "test:search-signals": "node scripts/check-search-signals.mjs",
     "test:seo-inventory": "node scripts/check-seo-inventory.mjs"
   },
   "dependencies": {

@@ -165,67 +165,62 @@ export default async function ProductDetailPage({
             olClassName="text-[var(--color-text-secondary)] [&_a:hover]:text-[var(--color-gold)] [&_span.font-medium]:text-[var(--color-text-primary)]"
           />
 
-          {/* Telefon: reklamdan gelen ziyaretçi ilk ekranda ne aldığını ve nasıl teklif isteyeceğini görür. */}
-          <div className="mb-8 space-y-4 lg:hidden">
-            <h1 className="text-balance font-[var(--font-display)] text-3xl font-normal tracking-tight text-[var(--color-text-primary)]">
-              {product.title}
-            </h1>
-            <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">{tProd('quickQuote.valueLine')}</p>
-            <div className="grid grid-cols-3 gap-2">
-              <a href="#hizli-teklif" className="btn-primary col-span-3 inline-flex items-center justify-center gap-2 rounded-sm px-4 py-3.5 text-sm font-bold">
-                {tProd('quickQuote.cta')}
-                <ArrowRight className="size-4" />
-              </a>
-              {whatsappHref ? (
-                <a href={whatsappHref} className="col-span-2 inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--color-border)] px-3 py-3 text-sm font-semibold text-[var(--color-text-primary)]">
-                  <MessageCircle className="size-4 text-[var(--color-gold)]" />
-                  {tProd('quickQuote.whatsapp')}
-                </a>
-              ) : null}
-              {phoneHref ? (
-                <a href={phoneHref} className={`${whatsappHref ? '' : 'col-span-3 '}inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--color-border)] px-3 py-3 text-sm font-semibold text-[var(--color-text-primary)]`}>
-                  <Phone className="size-4 text-[var(--color-gold)]" />
-                  {tProd('quickQuote.call')}
-                </a>
-              ) : null}
-            </div>
-          </div>
+          <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,34rem)] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-10 xl:gap-x-20">
+            {/* One heading for every width. On phones it comes first, with the ways to ask for a quote. */}
+            <header className="space-y-4 lg:col-start-2 lg:row-start-1 lg:space-y-6">
+              <div className="hidden items-center gap-3 lg:flex">
+                <div className="h-[2px] w-8 rounded-full bg-[var(--color-gold)]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--color-gold)]">
+                  {tProd('detailEyebrow')}
+                </span>
+              </div>
+              <h1 className="text-balance font-[var(--font-display)] text-3xl font-normal tracking-tight text-[var(--color-text-primary)] lg:text-6xl">
+                {product.title}
+              </h1>
+              <div className="space-y-4 lg:hidden">
+                <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">{tProd('quickQuote.valueLine')}</p>
+                <div className="grid grid-cols-3 gap-2">
+                  <a href="#hizli-teklif" className="btn-primary col-span-3 inline-flex items-center justify-center gap-2 rounded-sm px-4 py-3.5 text-sm font-bold">
+                    {tProd('quickQuote.cta')}
+                    <ArrowRight className="size-4" />
+                  </a>
+                  {whatsappHref ? (
+                    <a href={whatsappHref} className="col-span-2 inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--color-border)] px-3 py-3 text-sm font-semibold text-[var(--color-text-primary)]">
+                      <MessageCircle className="size-4 text-[var(--color-gold)]" />
+                      {tProd('quickQuote.whatsapp')}
+                    </a>
+                  ) : null}
+                  {phoneHref ? (
+                    <a href={phoneHref} className={`${whatsappHref ? '' : 'col-span-3 '}inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--color-border)] px-3 py-3 text-sm font-semibold text-[var(--color-text-primary)]`}>
+                      <Phone className="size-4 text-[var(--color-gold)]" />
+                      {tProd('quickQuote.call')}
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+              {product.tags?.length > 0 && (
+                <div className="hidden flex-wrap gap-2 pt-2 lg:flex">
+                  {product.tags.map((tag: string) => (
+                    <span
+                      key={tag}
+                      className="border border-[color-mix(in_srgb,var(--color-gold)_20%,transparent)] bg-[color-mix(in_srgb,var(--color-gold)_6%,transparent)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-gold)] backdrop-blur-sm"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </header>
 
-          <div className="grid gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] xl:gap-20">
             {/* Product Image Stage */}
-            <div className="relative">
+            <div className="relative lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <div className="sticky top-28">
                 <ProductGallery images={galleryImages} />
               </div>
             </div>
 
             {/* Product Info */}
-            <div className="space-y-10">
-              <header className="hidden space-y-6 lg:block">
-                <div className="flex items-center gap-3">
-                   <div className="h-[2px] w-8 rounded-full bg-[var(--color-gold)]" />
-                   <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[var(--color-gold)]">
-                     {tProd('detailEyebrow')}
-                   </span>
-                </div>
-                <h1 className="text-balance font-[var(--font-display)] text-4xl font-normal tracking-tight text-[var(--color-text-primary)] lg:text-6xl">
-                  {product.title}
-                </h1>
-
-                {product.tags?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {product.tags.map((tag: string) => (
-                      <span
-                        key={tag}
-                        className="border border-[color-mix(in_srgb,var(--color-gold)_20%,transparent)] bg-[color-mix(in_srgb,var(--color-gold)_6%,transparent)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-gold)] backdrop-blur-sm"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </header>
-
+            <div className="mt-4 space-y-10 lg:col-start-2 lg:row-start-2 lg:mt-0">
               {product.specs_json && (
                 <div className="border-t border-[color-mix(in_srgb,var(--color-gold)_10%,transparent)] pt-10">
                   <TechnicalSpecs

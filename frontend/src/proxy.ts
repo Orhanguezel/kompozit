@@ -1,7 +1,17 @@
 import createMiddleware from 'next-intl/middleware';
+import { NextResponse, type NextRequest } from 'next/server';
+import { defaultLocalePath } from './i18n/default-locale-path';
 import { routing } from './i18n/routing';
 
-export default createMiddleware(routing);
+const handleLocale = createMiddleware(routing);
+
+export default function proxy(request: NextRequest) {
+  const target = defaultLocalePath(request.nextUrl.pathname);
+  if (!target) return handleLocale(request);
+  const url = request.nextUrl.clone();
+  url.pathname = target;
+  return NextResponse.redirect(url, 308);
+}
 
 export const config = {
   // Match all pathnames except for

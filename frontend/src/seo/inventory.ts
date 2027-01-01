@@ -2,6 +2,7 @@ import type { Metadata, MetadataRoute } from 'next';
 import { cache } from 'react';
 import { AVAILABLE_LOCALES } from '@/i18n/locales';
 import { API_BASE_URL } from '@/lib/utils';
+import { withDefaultAlternate } from './alternates';
 import { permanentRedirect, notFound } from 'next/navigation';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.karbonkompozit.com.tr').replace(/\/$/, '');
@@ -55,7 +56,7 @@ export async function routeAlternates(locale: string, path: string): Promise<Met
   } else {
     for (const other of AVAILABLE_LOCALES) languages[other] = pageUrl(other, path);
   }
-  return { canonical: pageUrl(locale, path), ...(Object.keys(languages).length ? { languages } : {}) };
+  return { canonical: pageUrl(locale, path), ...(Object.keys(languages).length ? { languages: withDefaultAlternate(languages) } : {}) };
 }
 export async function withRouteMetadata(metadata: Metadata, locale: string, path: string): Promise<Metadata> {
   const alternates = await routeAlternates(locale, path);
@@ -70,7 +71,7 @@ export async function detailSitemap(section: string): Promise<MetadataRoute.Site
       const translated = other.records.find(item => item.id === row.id);
       return translated ? [[other.locale, pageUrl(other.locale, `/${section}/${translated.slug}`)]] : [];
     }));
-    return { url: pageUrl(locale, `/${section}/${row.slug}`), ...(date && !Number.isNaN(date.getTime()) ? { lastModified: date } : {}), alternates: { languages }, changeFrequency: 'monthly' as const, priority: 0.7 };
+    return { url: pageUrl(locale, `/${section}/${row.slug}`), ...(date && !Number.isNaN(date.getTime()) ? { lastModified: date } : {}), alternates: { languages: withDefaultAlternate(languages) }, changeFrequency: 'monthly' as const, priority: 0.7 };
   }));
 }
 export const DETAIL_SECTIONS = Object.keys(sources);
