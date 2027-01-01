@@ -12,12 +12,14 @@ import { JsonLd, buildOrganizationSchemaItems, buildPageMetadata, jsonld, locali
 import { BrandCtaPanel } from '@/components/patterns/BrandCtaPanel';
 import { TechnicalSpecs } from '@/components/patterns/TechnicalSpecs';
 import { ProductGallery } from '@/components/products/ProductGallery';
+import { visibleFaqEntries } from '@/features/products/faq';
 import { productGallery } from '@/features/products/gallery';
 import { fetchRelatedContent } from '@/lib/related-content';
 import { fetchParsedContactInfo } from '@/lib/contact-info';
 import { whatsappLink } from '@/lib/whatsapp';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { ProductDescription } from '@/components/products/ProductDescription';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { RelatedLinks } from '@/components/seo/RelatedLinks';
 import { buildMediaAlt } from '@/lib/media-seo';
 import { Reveal } from '@/components/motion/Reveal';
@@ -93,7 +95,7 @@ export default async function ProductDetailPage({
     enabled: contactInfo.whatsappEnabled,
     message: `${product.title} — ${contactInfo.whatsappMessage.trim() || tProd('quickQuote.whatsappMessage')}`,
   });
-  const faqEntries = productFaqData[slug]?.[localeKey] ?? [];
+  const faqEntries = visibleFaqEntries(productFaqData[slug]?.[localeKey] ?? [], product.description);
   const breadcrumbs = [
     { label: t('nav.home'), href: localizedPath(locale, '/') },
     { label: t('nav.products'), href: localizedPath(locale, '/products') },
@@ -307,6 +309,15 @@ export default async function ProductDetailPage({
                 {tProd('technicalScope')}
               </h2>
               <ProductDescription html={product.description} />
+            </section>
+          )}
+
+          {faqEntries.length > 0 && (
+            <section className="mt-16 border-t border-(--color-border) pt-12 lg:mt-20" aria-labelledby="product-faq">
+              <h2 id="product-faq" className="mb-8 text-2xl font-semibold sm:text-3xl">
+                {tProd('faqTitle')}
+              </h2>
+              <FaqAccordion items={faqEntries} />
             </section>
           )}
 

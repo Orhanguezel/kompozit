@@ -2,6 +2,7 @@ import 'server-only';
 
 import { FaqAccordion } from '@/components/ui/FaqAccordion';
 import { RichContentDisplay } from '@/components/ui/RichContentDisplay';
+import { isFaqHeading } from '@/features/products/faq';
 import styles from './product-description.module.css';
 
 const QUESTION_HEADING = /^<h3\b[^>]*>([\s\S]*?)<\/h3>/i;
@@ -14,8 +15,7 @@ export function ProductDescription({ html }: { html: string }) {
     <div className={styles.layout}>
       {sections.map((section, index) => {
         const heading = section.match(/^<h2\b[^>]*>[\s\S]*?<\/h2>/i)?.[0];
-        const headingText = heading?.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ') ?? '';
-        const isFaq = /frequently\s+asked|sık(?:ça)?\s+sorulan|\bfaq\b|\bsss\b/i.test(headingText);
+        const isFaq = heading ? isFaqHeading(heading) : false;
         const body = heading ? section.slice(heading.length) : section;
         const questions = isFaq ? body.split(/(?=<h3(?:\s|>))/i).filter((part) => part.trim()) : [];
 
