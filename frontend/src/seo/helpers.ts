@@ -124,7 +124,7 @@ export function buildSeoTitle(title: string, suffix = DEFAULT_TITLE_SUFFIX): str
   const subject = hasBrand ? parts.slice(0, -1) : parts;
   const full = subject.join(TITLE_SEPARATOR);
   const candidates = [
-    clean.includes(suffix) ? clean : `${hasBrand ? full : clean}${TITLE_SEPARATOR}${suffix}`,
+    !hasBrand && clean.includes(suffix) ? full : `${full}${TITLE_SEPARATOR}${suffix}`,
     full,
     `${subject[0]}${TITLE_SEPARATOR}${suffix}`,
     subject[0]!,

@@ -41,9 +41,12 @@ test('titles are never cut inside the brand and never carry two brand names', ()
     .not.toContain('...');
 });
 
-test('titles that already fit keep their published wording', () => {
+test('every part of a title stays separated', () => {
   expect(buildSeoTitle('CTP Çöp Konteyneri | Kompozit Atık Konteyneri | MOE Kompozit', BRAND))
-    .toBe('CTP Çöp Konteyneri Kompozit Atık Konteyneri MOE Kompozit');
+    .toBe('CTP Çöp Konteyneri - Kompozit Atık Konteyneri - MOE Kompozit');
+  expect(buildSeoTitle('Karbon Fiber Nedir? Parça Seçim Rehberi | MOE Kompozit', BRAND))
+    .toBe('Karbon Fiber Nedir? Parça Seçim Rehberi - MOE Kompozit');
+  expect(buildSeoTitle('MOE Kompozit Hakkında', BRAND)).toBe('MOE Kompozit Hakkında');
   expect(buildSeoTitle('Ürünlerimiz', BRAND)).toBe('Ürünlerimiz - MOE Kompozit');
   expect(buildSeoTitle('', BRAND)).toBe(BRAND);
 });
