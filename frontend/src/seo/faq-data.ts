@@ -8,24 +8,24 @@ type LocaleFaqMap = Record<string, FaqEntry[]>;
 export const productFaqData: Record<string, LocaleFaqMap> = {
   'karbon-fiber-panel-prototipi': {
     tr: [
-      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için referans ürün niteliğindedir.' },
+      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için uygundur.' },
       { question: 'Numune üzerinden revizyon yapılabilir mi?', answer: 'Evet. Kalınlık, yüzey ve bağlantı detayları numune fazında netleştirilebilir.' },
       { question: 'Seri üretime geçiş destekleniyor mu?', answer: 'Prototip doğrulaması sonrasında kalıp, miktar ve termin planına göre seri üretim modeli oluşturulur.' },
     ],
     en: [
-      { question: 'Which applications fit this panel prototype?', answer: 'It is a reference product for industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
+      { question: 'Which applications fit this panel prototype?', answer: 'It suits industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
       { question: 'Can revisions be made after the sample stage?', answer: 'Yes. Thickness, finish, and interface details can be refined during sampling.' },
       { question: 'Can this move into serial production?', answer: 'After prototype validation, the serial route is defined around tooling, volume, and lead time.' },
     ],
   },
   'carbon-fiber-panel-prototype': {
     tr: [
-      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için referans ürün niteliğindedir.' },
+      { question: 'Bu panel prototipi hangi uygulamalar için uygundur?', answer: 'Hafiflik ve rijitlik gerektiren endüstriyel panel, kapak ve muhafaza uygulamaları için uygundur.' },
       { question: 'Numune üzerinden revizyon yapılabilir mi?', answer: 'Evet. Kalınlık, yüzey ve bağlantı detayları numune fazında netleştirilebilir.' },
       { question: 'Seri üretime geçiş destekleniyor mu?', answer: 'Prototip doğrulaması sonrasında kalıp, miktar ve termin planına göre seri üretim modeli oluşturulur.' },
     ],
     en: [
-      { question: 'Which applications fit this panel prototype?', answer: 'It is a reference product for industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
+      { question: 'Which applications fit this panel prototype?', answer: 'It suits industrial panels, covers, and enclosure parts that need low weight and rigidity.' },
       { question: 'Can revisions be made after the sample stage?', answer: 'Yes. Thickness, finish, and interface details can be refined during sampling.' },
       { question: 'Can this move into serial production?', answer: 'After prototype validation, the serial route is defined around tooling, volume, and lead time.' },
     ],
@@ -56,24 +56,24 @@ export const productFaqData: Record<string, LocaleFaqMap> = {
   },
   'cam-elyaf-servis-kapagi': {
     tr: [
-      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanımına yönelik hafif, dayanıklı kompozit referans kaydıdır.' },
+      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortamlarda ve sahada kullanıma uygun, hafif ve dayanıklı bir kompozit kapaktır.' },
       { question: 'Montaj detayları uyarlanabilir mi?', answer: 'Menteşe, bağlantı ve kenar trim detayları uygulamaya göre uyarlanabilir.' },
       { question: 'Teknik teklif için hangi bilgi gerekir?', answer: 'Ölçü, kullanım ortamı, beklenen miktar ve teslim hedefi teklif sürecini hızlandırır.' },
     ],
     en: [
-      { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a reference part for outdoor and corrosive environments that need a lightweight composite cover.' },
+      { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a lightweight, durable composite cover suited to outdoor and corrosive environments.' },
       { question: 'Can mounting details be adapted?', answer: 'Hinges, interfaces, and trim details can be adjusted to the application.' },
       { question: 'What information is needed for a quote?', answer: 'Dimensions, environment, target volume, and timing help shape the technical quotation quickly.' },
     ],
   },
   'fiberglass-service-cover': {
     tr: [
-      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortam ve saha kullanımına yönelik hafif, dayanıklı kompozit referans kaydıdır.' },
+      { question: 'Bu servis kapağı dış ortam için uygun mu?', answer: 'Evet. Korozif ortamlarda ve sahada kullanıma uygun, hafif ve dayanıklı bir kompozit kapaktır.' },
       { question: 'Montaj detayları uyarlanabilir mi?', answer: 'Menteşe, bağlantı ve kenar trim detayları uygulamaya göre uyarlanabilir.' },
       { question: 'Teknik teklif için hangi bilgi gerekir?', answer: 'Ölçü, kullanım ortamı, beklenen miktar ve teslim hedefi teklif sürecini hızlandırır.' },
     ],
     en: [
-      { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a reference part for outdoor and corrosive environments that need a lightweight composite cover.' },
+      { question: 'Is this service cover suitable for outdoor use?', answer: 'Yes. It is a lightweight, durable composite cover suited to outdoor and corrosive environments.' },
       { question: 'Can mounting details be adapted?', answer: 'Hinges, interfaces, and trim details can be adjusted to the application.' },
       { question: 'What information is needed for a quote?', answer: 'Dimensions, environment, target volume, and timing help shape the technical quotation quickly.' },
     ],
