@@ -69,7 +69,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // AVIF encoding takes about four times longer and, for a page full of new images, exceeds the process memory limit.
+    formats: ['image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     minimumCacheTTL: 2592000,
     remotePatterns: [
